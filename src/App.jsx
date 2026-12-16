@@ -68,7 +68,7 @@ function AppShell() {
   }, [lang, content.metaTitle]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       <ScrollToTop />
       <Navbar content={content} lang={lang} onToggleLang={setLang} />
       <main className="flex-1">

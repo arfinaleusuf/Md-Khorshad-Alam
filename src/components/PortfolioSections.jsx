@@ -164,7 +164,7 @@ export function VisionSection({ vision, limit = null, actionLink = null, showHea
               className="relative flex flex-col gap-3.5 overflow-hidden rounded-[14px] border border-border-soft bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-civic-green-800 before:to-civic-red-600"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="rounded-full border border-civic-red-600/20 bg-civic-red-50 px-2.5 py-0.5 font-display text-sm font-bold text-civic-red-600">
+                <span className="rounded-full border border-civic-red-600/20 bg-civic-red-50 px-2.5 py-0.5 font-num text-sm font-bold tabular-nums text-civic-red-600">
                   {card.num}
                 </span>
                 <span className="text-civic-green-800">
@@ -324,7 +324,7 @@ export function JourneySection({ journey }) {
                   aria-hidden="true"
                 />
                 <article className="rounded-[14px] border border-border-soft bg-white p-5.5 shadow-[0_2px_10px_rgba(4,78,59,0.06)] sm:p-6">
-                  <span className="mb-2 inline-block rounded-full bg-civic-red-50 px-3 py-0.5 text-[13px] font-bold text-civic-red-600">
+                  <span className="mb-2 inline-block rounded-full bg-civic-red-50 px-3 py-0.5 font-num text-[13px] font-bold tabular-nums text-civic-red-600">
                     {item.year}
                   </span>
                   <h3 className="mb-1.5 text-[1.12rem] font-bold text-ink-900">{item.title}</h3>
@@ -664,7 +664,7 @@ export function HomeCtaBanner({ cta }) {
 
 export function Footer({ content, lang, onToggleLang }) {
   return (
-    <footer className="border-t-4 border-civic-red-600 bg-civic-green-950 pt-13 pb-7 text-white/85">
+    <footer className="border-t-4 border-civic-red-600 bg-civic-green-950 pt-13 pb-20 text-white/85 sm:pb-7">
       <div className="mx-auto w-full max-w-[1180px] px-5">
         <div className="grid grid-cols-1 gap-9 border-b border-white/15 pb-9 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr]">
           <div>
@@ -676,7 +676,7 @@ export function Footer({ content, lang, onToggleLang }) {
             </p>
           </div>
 
-          <div>
+          <div className="hidden md:block">
             <h4 className="mb-3.5 text-[15.5px] font-bold text-white">
               {content.footer.quickTitle}
             </h4>

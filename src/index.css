@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Noto Serif Bengali", "Hind Siliguri", "Plus Jakarta Sans", Georgia, serif;
+  --font-num: "Space Grotesk", "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
 
   --color-civic-green-950: #022c22;
   --color-civic-green-900: #044e3b;

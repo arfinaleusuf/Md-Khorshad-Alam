@@ -367,7 +367,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               ) : (
                 /* Template 1: Support Poster */
                 <div
-                  className="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 sm:p-5.5"
+                  className="relative flex h-full w-full flex-col justify-between overflow-hidden p-3 sm:p-5.5"
                   style={{
                     background:
                       'radial-gradient(circle at 75% 40%, rgba(244, 42, 65, 0.25) 0%, rgba(244, 42, 65, 0) 42%), linear-gradient(135deg, #022c22 0%, #044e3b 55%, #006a4e 100%)',
@@ -406,26 +406,26 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                   </div>
 
                   {/* Candidate Hero Text */}
-                  <div className="relative z-10 my-auto max-w-[60%] pr-2">
-                    <div className="mb-1 text-[11px] font-semibold text-yellow-300 sm:text-xs">
+                  <div className="relative z-10 my-auto max-w-[60%] pr-1.5 sm:pr-2">
+                    <div className="mb-0.5 text-[10px] font-semibold text-yellow-300 sm:mb-1 sm:text-xs">
                       {cardData.candidateRoleTag}
                     </div>
-                    <div className="font-display text-2xl leading-[1.08] font-bold text-white sm:text-[2rem]">
+                    <div className="font-display text-[19px] leading-[1.08] font-bold text-white sm:text-[2rem]">
                       <div>{cardData.candidateFirstName}</div>
                       <div className="text-[#a9e3cb]">{cardData.candidateLastName}</div>
                     </div>
-                    <div className="mt-1 text-[10.5px] font-semibold text-white/85 sm:text-xs">
+                    <div className="mt-1 text-[9.5px] font-semibold text-white/85 sm:text-xs">
                       {cardData.candidateAreaLine}
                     </div>
 
-                    <div className="mt-3 rounded-xl border border-white/20 bg-civic-green-950/75 px-3 py-2 text-[10px] leading-snug text-white/95 backdrop-blur-xs sm:text-xs">
+                    <div className="mt-2 rounded-xl border border-white/20 bg-civic-green-950/75 px-2.5 py-1.5 text-[9.5px] leading-snug text-white/95 backdrop-blur-xs sm:mt-3 sm:px-3 sm:py-2 sm:text-xs">
                       {cardData.posterQuote}
                     </div>
                   </div>
 
                   {/* Bottom White Supporter Card */}
-                  <div className="relative z-10 flex items-center gap-3.5 rounded-2xl bg-white p-3 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:gap-4 sm:p-4">
-                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-civic-red-600 bg-civic-green-100 ring-3 ring-civic-green-800 sm:h-24 sm:w-24">
+                  <div className="relative z-10 flex items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:gap-4 sm:p-4">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-[3px] border-civic-red-600 bg-civic-green-100 ring-2 ring-civic-green-800 sm:h-24 sm:w-24 sm:border-4 sm:ring-3">
                       {photoSrc ? (
                         <img
                           src={photoSrc}

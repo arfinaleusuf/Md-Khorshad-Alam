@@ -27,7 +27,7 @@ export function HeroSection({ content }) {
   return (
     <>
       <section
-        className="relative overflow-hidden pt-28 pb-24 text-white sm:pt-32 sm:pb-28"
+        className="relative overflow-hidden pt-24 pb-20 text-white sm:pt-32 sm:pb-28"
         style={{
           background:
             'radial-gradient(circle at 86% 78%, rgba(190, 24, 42, 0.58) 0%, rgba(190, 24, 42, 0) 48%), radial-gradient(circle at 18% 22%, rgba(10, 126, 94, 0.35) 0%, rgba(10, 126, 94, 0) 46%), linear-gradient(135deg, #02241b 0%, #033d2e 54%, #3d0b14 100%)',
@@ -65,17 +65,17 @@ export function HeroSection({ content }) {
             </p>
 
             {/* Primary Dual Action Buttons */}
-            <div className="mb-7 flex flex-wrap gap-3">
+            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to="/vision"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-civic-green-950 shadow-[0_10px_25px_rgba(0,0,0,0.2)] transition hover:-translate-y-0.5 hover:bg-civic-green-50 sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-civic-green-950 shadow-[0_10px_25px_rgba(0,0,0,0.2)] transition hover:-translate-y-0.5 hover:bg-civic-green-50 sm:w-auto sm:text-[15px]"
               >
                 <span>{content.hero.primaryCta}</span>
                 <ArrowRightIcon size={16} />
               </Link>
               <Link
                 to="/support-card"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-civic-red-600 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(218,41,56,0.36)] transition hover:-translate-y-0.5 hover:bg-civic-red-700 sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-civic-red-600 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(218,41,56,0.36)] transition hover:-translate-y-0.5 hover:bg-civic-red-700 sm:w-auto sm:text-[15px]"
               >
                 <span>{content.hero.supportCardCta}</span>
               </Link>
@@ -101,7 +101,7 @@ export function HeroSection({ content }) {
                     </span>
                   )}
                   <div
-                    className={`font-display text-xl leading-tight font-bold sm:text-2xl ${getValueColor(
+                    className={`font-num text-xl leading-tight font-bold tracking-tight tabular-nums sm:text-2xl ${getValueColor(
                       tile.accent
                     )} ${tile.badge ? '' : 'mt-2'}`}
                   >
@@ -124,7 +124,7 @@ export function HeroSection({ content }) {
                 >
                   <div className="text-left">
                     <div
-                      className={`font-display text-lg font-bold ${getValueColor(
+                      className={`font-num text-lg font-bold tracking-tight tabular-nums ${getValueColor(
                         content.hero.tiles[4].accent
                       )}`}
                     >
@@ -222,7 +222,7 @@ export function HeroSection({ content }) {
                   }`}
                 >
                   <div
-                    className={`mb-1 font-display text-[1.95rem] leading-tight font-bold ${
+                    className={`mb-1 font-num text-[1.95rem] leading-tight font-bold tracking-tight tabular-nums ${
                       isEven ? 'text-civic-red-600' : 'text-civic-green-800'
                     }`}
                   >
