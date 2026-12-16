@@ -44,8 +44,8 @@ export function HeroSection({ content }) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-10 px-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-          <div>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-10 px-5 md:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+          <div className="order-2 md:order-1">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold backdrop-blur-xs sm:text-sm">
               <span
                 className="h-2 w-2 rounded-full bg-civic-red-500 ring-4 ring-civic-red-500/25"
@@ -147,7 +147,7 @@ export function HeroSection({ content }) {
           </div>
 
           {/* Right Candidate Spotlight Card */}
-          <div className="mx-auto w-full max-w-[430px] lg:max-w-none">
+          <div className="order-1 mx-auto w-full max-w-[430px] md:order-2 md:max-w-none">
             <div className="relative overflow-hidden rounded-[26px] border-2 border-emerald-400/50 bg-gradient-to-b from-civic-green-900/90 to-civic-red-700/40 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.42)] backdrop-blur-md">
               <div className="relative overflow-hidden rounded-[20px] bg-[#053322]">
                 <div className="aspect-[4/4.2] w-full overflow-hidden">
