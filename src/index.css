@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif Bengali", "Hind Siliguri", "Plus Jakarta Sans", Georgia, serif;
+
+  --color-civic-green-950: #022c22;
+  --color-civic-green-900: #044e3b;
+  --color-civic-green-800: #006a4e;
+  --color-civic-green-700: #0a7e5e;
+  --color-civic-green-100: #e6f4ef;
+  --color-civic-green-50: #f2fbf7;
+
+  --color-civic-red-700: #b21725;
+  --color-civic-red-600: #da2938;
+  --color-civic-red-500: #f42a41;
+  --color-civic-red-100: #fdecef;
+  --color-civic-red-50: #fff5f6;
+
+  --color-ink-900: #0f241c;
+  --color-ink-700: #2f463d;
+  --color-ink-500: #5a7067;
+  --color-border-soft: #dce7e1;
+  --color-border-strong: #c2d6cc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8faf8;
+    color: var(--color-ink-700);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
