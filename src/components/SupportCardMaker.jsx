@@ -141,11 +141,11 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
   return (
     <section
       id="support-card"
-      className="border-y border-border-soft bg-gradient-to-b from-[#f4f7f5] to-[#f8faf8] py-16 sm:py-21"
+      className="border-y border-border-soft bg-gradient-to-b from-[#f2f6f4] to-[#f8faf8] py-16 sm:py-21"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-5">
+      <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-5">
         {showHeader && (
-          <div className="mx-auto mb-11 max-w-[740px] text-center">
+          <div className="mx-auto mb-10 max-w-[740px] text-center sm:mb-12">
             <span className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-civic-red-600/20 bg-civic-red-50 px-3.5 py-1 text-[13px] font-bold tracking-wide text-civic-red-600">
               <span className="inline-block h-2 w-2 rounded-full bg-civic-red-500" aria-hidden="true" />
               <span>{cardData.eyebrow}</span>
@@ -155,15 +155,17 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               <span className="text-civic-red-600">{cardData.titleHighlight}</span>{' '}
               {cardData.titleEnd}
             </h2>
-            <p className="text-[1.02rem] text-ink-500">{cardData.subtitle}</p>
+            <p className="text-[15.5px] text-ink-500 sm:text-[1.02rem]">{cardData.subtitle}</p>
           </div>
         )}
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.98fr_1.02fr]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           {/* Left Controls Card */}
-          <div className="rounded-[22px] border border-border-soft bg-white p-6 shadow-[0_10px_30px_rgba(4,78,59,0.08)] sm:p-7">
+          <div className="relative overflow-hidden rounded-[24px] border border-border-soft bg-white p-5 shadow-[0_14px_38px_rgba(4,78,59,0.08)] sm:p-7">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-civic-green-800 via-civic-red-600 to-civic-green-800" />
+
             {/* Step 1: Choose Design */}
-            <div className="mb-6">
+            <div className="mb-6 pt-1">
               <h3 className="mb-3 text-sm font-bold text-ink-900">{cardData.step1Title}</h3>
               <div className="grid grid-cols-2 gap-3.5">
                 {cardData.templates.map((item) => {
@@ -174,22 +176,47 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                       key={item.id}
                       type="button"
                       onClick={() => setTemplate(item.id)}
-                      className={`cursor-pointer rounded-xl border-2 p-2.5 text-left transition ${
+                      className={`group cursor-pointer rounded-2xl border-2 p-3 text-left transition ${
                         isActive
-                          ? 'border-civic-green-800 bg-civic-green-50/70 shadow-sm'
-                          : 'border-border-soft bg-white hover:border-border-strong'
+                          ? 'border-civic-green-800 bg-civic-green-50/75 shadow-[0_8px_20px_rgba(0,106,78,0.12)]'
+                          : 'border-border-soft bg-[#fbfdfb] hover:border-border-strong hover:bg-white'
                       }`}
                     >
+                      {/* Miniature Wireframe Visual Thumbnail */}
                       <div
-                        className="mb-2.5 h-14 w-full rounded-lg"
+                        className="relative mb-2.5 flex h-18 w-full items-center justify-center overflow-hidden rounded-xl p-2"
                         style={{
                           background: isPoster
-                            ? 'linear-gradient(135deg, #006a4e 0%, #10b981 100%)'
-                            : 'linear-gradient(135deg, #da2938 0%, #f59e0b 55%, #006a4e 100%)',
+                            ? 'linear-gradient(135deg, #02241b 0%, #044e3b 60%, #7f1120 100%)'
+                            : 'linear-gradient(135deg, #02241b 0%, #006a4e 52%, #b21725 100%)',
                         }}
-                      />
-                      <div className="text-sm font-bold text-ink-900">{item.title}</div>
-                      <div className="text-[11.5px] text-ink-500">{item.subtitle}</div>
+                      >
+                        {isPoster ? (
+                          <div className="flex h-full w-full flex-col justify-between">
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="h-1.5 w-8 rounded-full bg-civic-red-500" />
+                              <span className="h-4 w-4 rounded-full border border-white/80 bg-civic-red-600/80" />
+                            </div>
+                            <div className="flex items-center gap-1.5 rounded-md bg-white/95 p-1">
+                              <span className="h-4 w-4 shrink-0 rounded-full border border-civic-red-600 bg-civic-green-100" />
+                              <span className="h-1.5 flex-1 rounded-full bg-civic-green-800/75" />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center gap-1">
+                            <span className="h-7 w-7 rounded-full border-2 border-civic-red-500 bg-white/90 ring-2 ring-white/50" />
+                            <span className="h-2 w-12 rounded-full bg-white/95" />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-sm font-bold text-ink-900">{item.title}</span>
+                        {isActive && (
+                          <span className="h-2 w-2 rounded-full bg-civic-green-800" />
+                        )}
+                      </div>
+                      <div className="text-[11.5px] font-medium text-ink-500">{item.subtitle}</div>
                     </button>
                   );
                 })}
@@ -211,10 +238,10 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                 htmlFor="supporter-photo-input"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
-                className="flex cursor-pointer items-center gap-3.5 rounded-xl border-2 border-dashed border-civic-green-700/45 bg-civic-green-50/60 px-4 py-4 transition hover:border-civic-green-800 hover:bg-civic-green-50"
+                className="flex cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-civic-green-700/45 bg-gradient-to-r from-civic-green-50 to-white px-4 py-4 transition hover:border-civic-green-800 hover:from-civic-green-100/60"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-civic-green-800 text-white shadow-sm">
-                  <CameraIcon size={20} />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-civic-green-800 to-civic-green-950 text-white shadow-sm">
+                  <CameraIcon size={21} />
                 </span>
                 <span className="flex flex-col">
                   <span className="text-sm font-bold text-ink-900">
@@ -245,7 +272,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                   <button
                     type="button"
                     onClick={handleClearPhoto}
-                    className="cursor-pointer rounded-md border border-civic-red-600/25 bg-civic-red-50 px-2.5 py-1 text-xs font-bold text-civic-red-600 transition hover:bg-civic-red-100"
+                    className="cursor-pointer rounded-lg border border-civic-red-600/25 bg-civic-red-50 px-2.5 py-1 text-xs font-bold text-civic-red-600 transition hover:bg-civic-red-100"
                   >
                     {cardData.removePhotoLabel}
                   </button>
@@ -268,7 +295,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                     value={supporterName}
                     onChange={(e) => setSupporterName(e.target.value)}
                     placeholder={cardData.namePlaceholder}
-                    className="w-full rounded-lg border-[1.5px] border-border-strong bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border-[1.5px] border-border-strong bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
                   />
                 </div>
 
@@ -283,7 +310,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                     value={supporterRole}
                     onChange={(e) => setSupporterRole(e.target.value)}
                     placeholder={cardData.rolePlaceholder}
-                    className="w-full rounded-lg border-[1.5px] border-border-strong bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border-[1.5px] border-border-strong bg-[#fbfdfb] px-3.5 py-2.5 text-sm text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
                   />
                 </div>
 
@@ -295,7 +322,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                     id="card-supporter-ward"
                     value={wardIndex}
                     onChange={(e) => setWardIndex(Number(e.target.value))}
-                    className="w-full rounded-lg border-[1.5px] border-border-strong bg-[#fbfdfb] px-3 py-2.5 text-sm font-medium text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border-[1.5px] border-border-strong bg-[#fbfdfb] px-3 py-2.5 text-sm font-semibold text-ink-900 transition focus:border-civic-green-800 focus:bg-white focus:ring-3 focus:ring-civic-green-800/15 focus:outline-none"
                   >
                     {cardData.wards.map((ward, idx) => (
                       <option key={ward} value={idx}>
@@ -316,24 +343,39 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
           </div>
 
           {/* Right Live Preview & Action Panel */}
-          <div className="rounded-[24px] bg-civic-green-950 p-4 shadow-[0_22px_50px_rgba(2,44,34,0.22)] sm:p-5">
+          <div className="rounded-[26px] border border-white/10 bg-gradient-to-b from-civic-green-950 to-[#011c15] p-3.5 shadow-[0_24px_55px_rgba(2,44,34,0.28)] sm:p-5">
+            <div className="mb-3 flex items-center justify-between px-1 text-[11px] font-bold text-[#a9e3cb]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span>LIVE PREVIEW</span>
+              </span>
+              <span className="font-num rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] tracking-wider text-white/90">
+                1080 × 1080 HD
+              </span>
+            </div>
+
             {/* 1:1 Live Preview Canvas */}
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/15 shadow-inner">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
               {template === 'frame' ? (
-                /* Template 2: Profile Frame */
+                /* Studio Template 2: Profile Frame */
                 <div
-                  className="relative flex h-full w-full flex-col items-center justify-between p-4 sm:p-6"
+                  className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden p-3.5 sm:p-6"
                   style={{
                     background:
-                      'linear-gradient(135deg, #022c22 0%, #006a4e 52%, #b21725 100%)',
+                      'radial-gradient(circle at 50% 44%, rgba(255,255,255,0.16) 0%, rgba(244,42,65,0.12) 45%, transparent 70%), linear-gradient(135deg, #02241b 0%, #044e3b 55%, #7f1120 100%)',
                   }}
                 >
-                  <div className="z-10 rounded-full border border-white/30 bg-civic-red-600 px-4 py-1 text-center text-[11px] font-bold text-white shadow-md sm:px-6 sm:py-1.5 sm:text-sm">
+                  {/* Concentric civic rings */}
+                  <div className="pointer-events-none absolute top-[43%] left-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
+                  <div className="pointer-events-none absolute top-[43%] left-1/2 h-[88%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5" />
+
+                  <div className="z-10 rounded-full border border-white/35 bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-4 py-1 text-center text-[10.5px] font-bold text-white shadow-lg sm:px-6 sm:py-1.5 sm:text-sm">
                     {cardData.frameRibbon}
                   </div>
 
-                  <div className="relative my-auto flex h-[54%] w-[54%] items-center justify-center rounded-full border-[6px] border-civic-red-500 p-1 shadow-[0_12px_30px_rgba(0,0,0,0.35)] ring-4 ring-white/85">
-                    <div className="h-full w-full overflow-hidden rounded-full bg-civic-green-100">
+                  {/* Supporter Photo with Dual Red-Green Ring + Docked Candidate Badge */}
+                  <div className="relative my-auto flex h-[51%] w-[51%] items-center justify-center rounded-full border-[5px] border-civic-green-800 p-1 shadow-[0_16px_38px_rgba(0,0,0,0.42)] ring-4 ring-civic-red-500 sm:border-[6px]">
+                    <div className="h-full w-full overflow-hidden rounded-full border-2 border-white bg-civic-green-100">
                       {photoSrc ? (
                         <img
                           src={photoSrc}
@@ -343,88 +385,105 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center text-civic-green-900">
-                          <CameraIcon size={28} />
-                          <span className="mt-1 text-[11px] font-bold">
+                          <CameraIcon size={26} />
+                          <span className="mt-1 text-[10.5px] font-bold sm:text-xs">
                             {cardData.defaultPhotoText}
                           </span>
                         </div>
                       )}
                     </div>
+
+                    {/* Docked candidate emblem */}
+                    <div className="absolute -top-2 -right-4 h-16 w-16 overflow-hidden rounded-full border-[3px] border-white bg-[#053322] shadow-lg sm:h-22 sm:w-22 sm:border-4">
+                      <img
+                        src={candidatePortrait}
+                        alt={cardData.candidateFirstName}
+                        className="h-full w-full scale-[1.04] object-cover"
+                      />
+                    </div>
                   </div>
 
-                  <div className="z-10 w-[86%] rounded-2xl bg-white px-4 py-2.5 text-center shadow-lg sm:py-3">
-                    <div className="text-[10px] font-bold tracking-wide text-civic-red-600 sm:text-xs">
+                  <div className="relative z-10 w-[88%] overflow-hidden rounded-2xl bg-white px-4 pt-3 pb-2.5 text-center shadow-[0_14px_30px_rgba(0,0,0,0.28)] sm:pt-3.5 sm:pb-3">
+                    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-civic-green-800 via-civic-red-600 to-civic-green-800" />
+                    <span className="inline-block rounded-full bg-civic-red-50 px-2.5 py-0.5 text-[9.5px] font-bold tracking-wide text-civic-red-600 sm:text-[11px]">
                       {cardData.supporterTag}
-                    </div>
-                    <div className="truncate font-display text-lg font-bold text-civic-green-900 sm:text-2xl">
+                    </span>
+                    <div className="mt-0.5 truncate font-display text-lg font-bold text-civic-green-900 sm:text-2xl">
                       {displayName}
                     </div>
-                    <div className="mt-1 inline-block rounded-full bg-civic-green-800 px-3 py-0.5 text-[10px] font-semibold text-white sm:text-xs">
+                    <div className="mt-1 inline-block max-w-full truncate rounded-full bg-civic-green-800 px-3 py-0.5 text-[10px] font-bold text-white sm:text-xs">
                       {displayRole ? `${displayRole} • ${selectedWard}` : selectedWard}
                     </div>
                   </div>
                 </div>
               ) : (
-                /* Template 1: Support Poster */
+                /* Studio Template 1: Support Poster */
                 <div
-                  className="relative flex h-full w-full flex-col justify-between overflow-hidden p-3 sm:p-5.5"
+                  className="relative flex h-full w-full flex-col justify-between overflow-hidden p-3 sm:p-5"
                   style={{
                     background:
-                      'radial-gradient(circle at 75% 40%, rgba(244, 42, 65, 0.25) 0%, rgba(244, 42, 65, 0) 42%), linear-gradient(135deg, #022c22 0%, #044e3b 55%, #006a4e 100%)',
+                      'radial-gradient(circle at 20% 24%, rgba(16, 185, 129, 0.24) 0%, transparent 45%), linear-gradient(135deg, #02241b 0%, #044e3b 55%, #580d17 100%)',
                   }}
                 >
-                  {/* Subtle grid texture */}
+                  {/* Architectural grid lines */}
                   <div
                     className="pointer-events-none absolute inset-0 opacity-45"
                     style={{
                       backgroundImage:
-                        'radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)',
-                      backgroundSize: '20px 20px',
+                        'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+                      backgroundSize: '26px 26px',
                     }}
                     aria-hidden="true"
                   />
 
-                  {/* Candidate portrait emblem on right */}
-                  <div className="pointer-events-none absolute top-[14%] right-3 flex h-[47%] w-[47%] items-center justify-center sm:right-4">
-                    <div className="h-full w-full overflow-hidden rounded-full border-4 border-white/85 bg-[#053322] shadow-[0_14px_30px_rgba(0,0,0,0.42)] ring-4 ring-civic-red-600/70">
-                      <img
-                        src={candidatePortrait}
-                        alt={`${cardData.candidateFirstName} ${cardData.candidateLastName}`}
-                        className="h-full w-full scale-[1.35] object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Top Row Badges */}
+                  {/* Top Row Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-civic-red-600 px-3 py-1 text-[10px] font-bold text-white shadow-sm sm:text-xs">
+                    <span className="rounded-full bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-3 py-1 text-[9.5px] font-bold text-white shadow-sm sm:text-xs">
                       {cardData.topLeftBadge}
                     </span>
-                    <span className="text-right text-[10px] font-semibold text-[#b7ebd6] sm:text-xs">
+                    <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-right text-[9.5px] font-bold text-[#b7ebd6] backdrop-blur-xs sm:text-xs">
                       {cardData.topRightArea}
                     </span>
                   </div>
 
-                  {/* Candidate Hero Text */}
-                  <div className="relative z-10 my-auto max-w-[60%] pr-1.5 sm:pr-2">
-                    <div className="mb-0.5 text-[10px] font-semibold text-yellow-300 sm:mb-1 sm:text-xs">
-                      {cardData.candidateRoleTag}
-                    </div>
-                    <div className="font-display text-[19px] leading-[1.08] font-bold text-white sm:text-[2rem]">
-                      <div>{cardData.candidateFirstName}</div>
-                      <div className="text-[#a9e3cb]">{cardData.candidateLastName}</div>
-                    </div>
-                    <div className="mt-1 text-[9.5px] font-semibold text-white/85 sm:text-xs">
-                      {cardData.candidateAreaLine}
+                  {/* Middle Row: Candidate Text (left) + Larger Medallion Emblem (right) */}
+                  <div className="relative z-10 my-auto grid grid-cols-[1.02fr_0.98fr] items-center gap-2 py-1">
+                    <div className="min-w-0">
+                      <div className="mb-0.5 text-[10px] font-bold text-yellow-300 sm:text-xs">
+                        {cardData.candidateRoleTag}
+                      </div>
+                      <div className="font-display text-[19px] leading-[1.08] font-bold text-white sm:text-[1.95rem]">
+                        <div className="truncate">{cardData.candidateFirstName}</div>
+                        <div className="truncate text-[#9ee8c8]">{cardData.candidateLastName}</div>
+                      </div>
+                      <div className="my-1.5 h-1 w-16 rounded-full bg-gradient-to-r from-civic-red-500 to-emerald-400 sm:my-2 sm:w-20" />
+                      <div className="text-[9.5px] font-semibold text-white/90 sm:text-xs">
+                        {cardData.candidateAreaLine}
+                      </div>
+
+                      <div className="mt-2 rounded-xl border border-white/20 border-l-[3px] border-l-civic-red-500 bg-civic-green-950/75 px-2.5 py-1.5 text-[9.5px] leading-snug text-white/95 backdrop-blur-xs sm:mt-2.5 sm:px-3 sm:py-2 sm:text-[11.5px]">
+                        {cardData.posterQuote}
+                      </div>
                     </div>
 
-                    <div className="mt-2 rounded-xl border border-white/20 bg-civic-green-950/75 px-2.5 py-1.5 text-[9.5px] leading-snug text-white/95 backdrop-blur-xs sm:mt-3 sm:px-3 sm:py-2 sm:text-xs">
-                      {cardData.posterQuote}
+                    {/* Larger Unclipped Candidate Portrait Medallion */}
+                    <div className="flex items-center justify-center">
+                      <div className="relative aspect-square w-full max-w-[235px] rounded-full p-1 ring-1 ring-dashed ring-white/30">
+                        <div className="h-full w-full overflow-hidden rounded-full border-[3px] border-white/90 bg-[#053322] shadow-[0_14px_30px_rgba(0,0,0,0.45)] ring-[3px] ring-civic-red-600">
+                          <img
+                            src={candidatePortrait}
+                            alt={`${cardData.candidateFirstName} ${cardData.candidateLastName}`}
+                            className="h-full w-full scale-[1.04] object-cover"
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
 
                   {/* Bottom White Supporter Card */}
-                  <div className="relative z-10 flex items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:gap-4 sm:p-4">
+                  <div className="relative z-10 flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white p-2.5 pt-3 shadow-[0_14px_30px_rgba(0,0,0,0.3)] sm:gap-4 sm:p-4 sm:pt-4.5">
+                    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-civic-green-800 via-civic-red-600 to-civic-green-800" />
+
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-[3px] border-civic-red-600 bg-civic-green-100 ring-2 ring-civic-green-800 sm:h-24 sm:w-24 sm:border-4 sm:ring-3">
                       {photoSrc ? (
                         <img
@@ -436,7 +495,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center text-civic-green-900">
                           <CameraIcon size={20} />
-                          <span className="mt-0.5 text-[9.5px] font-bold sm:text-[10.5px]">
+                          <span className="mt-0.5 text-[9px] font-bold sm:text-[10.5px]">
                             {cardData.defaultPhotoText}
                           </span>
                         </div>
@@ -444,18 +503,18 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[10px] font-bold tracking-wide text-civic-red-600 sm:text-xs">
+                      <span className="inline-block rounded-full bg-civic-red-50 px-2 py-0.5 text-[9px] font-bold tracking-wide text-civic-red-600 sm:px-2.5 sm:text-[11px]">
                         {cardData.supporterTag}
-                      </div>
-                      <div className="truncate font-display text-lg leading-tight font-bold text-civic-green-900 sm:text-2xl">
+                      </span>
+                      <div className="mt-0.5 truncate font-display text-[17px] leading-tight font-bold text-civic-green-900 sm:text-2xl">
                         {displayName}
                       </div>
                       {displayRole && (
-                        <div className="truncate text-[11px] font-semibold text-ink-500 sm:text-xs">
+                        <div className="truncate text-[10.5px] font-semibold text-ink-500 sm:text-xs">
                           {displayRole}
                         </div>
                       )}
-                      <div className="mt-1.5 inline-block max-w-full truncate rounded-full bg-civic-green-800 px-2.5 py-0.5 text-[10px] font-bold text-white sm:px-3 sm:text-[11px]">
+                      <div className="mt-1 inline-block max-w-full truncate rounded-full bg-gradient-to-r from-civic-green-900 to-civic-green-800 px-2.5 py-0.5 text-[9.5px] font-bold text-white sm:mt-1.5 sm:px-3 sm:text-[11px]">
                         {selectedWard} • {cardData.candidateFirstName} {cardData.candidateLastName}
                       </div>
                     </div>
@@ -465,12 +524,12 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
             </div>
 
             {/* Action Buttons */}
-            <div className="mt-3.5 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={handleDownload}
                 disabled={isDownloading}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-civic-red-600 px-4 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(218,41,56,0.35)] transition hover:bg-civic-red-700 disabled:opacity-65"
+                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-4 py-3 text-sm font-bold text-white shadow-[0_8px_22px_rgba(218,41,56,0.38)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-65"
               >
                 <DownloadIcon />
                 <span>
@@ -481,7 +540,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-ink-900 shadow-sm transition hover:bg-civic-green-50"
+                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-ink-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-civic-green-50"
               >
                 <ShareIcon />
                 <span>{cardData.shareBtn}</span>
@@ -491,7 +550,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
             <button
               type="button"
               onClick={handleCopyCaption}
-              className="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white/90 transition hover:bg-white/15"
+              className="mt-2.5 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white/95 transition hover:bg-white/15"
             >
               <CopyIcon />
               <span>

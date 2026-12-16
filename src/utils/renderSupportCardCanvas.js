@@ -64,19 +64,18 @@ function drawCircularPhoto(ctx, image, cx, cy, radius, zoom = 1, placeholderText
     ctx.fillStyle = '#e6f4ef';
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-    // Subtle avatar icon
-    ctx.fillStyle = '#9bb0a7';
+    ctx.fillStyle = '#8db3a3';
     ctx.beginPath();
-    ctx.arc(cx, cy - radius * 0.22, radius * 0.26, 0, Math.PI * 2);
+    ctx.arc(cx, cy - radius * 0.22, radius * 0.24, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.beginPath();
-    ctx.arc(cx, cy + radius * 0.56, radius * 0.52, Math.PI, 0);
+    ctx.arc(cx, cy + radius * 0.56, radius * 0.5, Math.PI, 0);
     ctx.fill();
 
     if (placeholderText) {
       ctx.fillStyle = '#044e3b';
-      ctx.font = '700 22px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 22px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(placeholderText, cx, cy + radius * 0.48);
@@ -87,22 +86,43 @@ function drawCircularPhoto(ctx, image, cx, cy, radius, zoom = 1, placeholderText
 
 function drawCandidateEmblem(ctx, candidateImg, centerX, centerY, radius) {
   ctx.save();
-  // Outer red ring
-  ctx.strokeStyle = 'rgba(218, 41, 56, 0.85)';
-  ctx.lineWidth = 14;
+
+  // Soft crimson + emerald halo glow behind medallion
+  const halo = ctx.createRadialGradient(centerX, centerY, radius * 0.6, centerX, centerY, radius + 55);
+  halo.addColorStop(0, 'rgba(244, 42, 65, 0.35)');
+  halo.addColorStop(0.65, 'rgba(16, 185, 129, 0.2)');
+  halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(centerX, centerY, radius + 12, 0, Math.PI * 2);
+  ctx.arc(centerX, centerY, radius + 55, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Outer dashed civic accent ring
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius + 24, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Outer red border
+  ctx.strokeStyle = '#da2938';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius + 10, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Inner white ring
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-  ctx.lineWidth = 8;
+  // Crisp inner white border
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius + 3, 0, Math.PI * 2);
   ctx.stroke();
 
   if (candidateImg) {
-    drawCircularPhoto(ctx, candidateImg, centerX, centerY, radius, 1.35);
+    // Keep zoom near 1.04 so embedded emblem edges are never clipped
+    drawCircularPhoto(ctx, candidateImg, centerX, centerY, radius, 1.04);
   }
   ctx.restore();
 }
@@ -133,158 +153,243 @@ export async function renderSupportCardToBlob({
   const cleanRole = supporterRole.trim();
 
   if (template === 'frame') {
-    // Profile Frame Template (1080x1080)
+    // Studio Profile Frame Template (1080x1080)
     const bgGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-    bgGrad.addColorStop(0, '#022c22');
-    bgGrad.addColorStop(0.5, '#006a4e');
-    bgGrad.addColorStop(1, '#b21725');
+    bgGrad.addColorStop(0, '#02241b');
+    bgGrad.addColorStop(0.55, '#044e3b');
+    bgGrad.addColorStop(1, '#7f1120');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Subtle radial highlight
-    const glow = ctx.createRadialGradient(SIZE / 2, SIZE / 2 - 20, 80, SIZE / 2, SIZE / 2 - 20, 480);
-    glow.addColorStop(0, 'rgba(255,255,255,0.16)');
+    // Subtle concentric rings in background
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 2;
+    [340, 415, 490].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(SIZE / 2, 470, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Radiant spotlight behind user portrait
+    const glow = ctx.createRadialGradient(SIZE / 2, 470, 80, SIZE / 2, 470, 430);
+    glow.addColorStop(0, 'rgba(255,255,255,0.2)');
+    glow.addColorStop(0.6, 'rgba(244,42,65,0.16)');
     glow.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Outer decorative rings
     const cx = SIZE / 2;
-    const cy = 475;
-    const photoRadius = 265;
+    const cy = 470;
+    const photoRadius = 250;
+
+    // Dual-tone red + green outer frame
+    ctx.strokeStyle = '#006a4e';
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    ctx.arc(cx, cy, photoRadius + 30, 0, Math.PI * 2);
+    ctx.stroke();
 
     ctx.strokeStyle = '#f42a41';
-    ctx.lineWidth = 18;
+    ctx.lineWidth = 14;
     ctx.beginPath();
-    ctx.arc(cx, cy, photoRadius + 24, 0, Math.PI * 2);
+    ctx.arc(cx, cy, photoRadius + 16, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 8;
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.arc(cx, cy, photoRadius + 8, 0, Math.PI * 2);
+    ctx.arc(cx, cy, photoRadius + 5, 0, Math.PI * 2);
     ctx.stroke();
 
     drawCircularPhoto(ctx, userImage, cx, cy, photoRadius, photoZoom, cardData.defaultPhotoText);
 
-    // Top Ribbon
-    drawRoundedRect(ctx, 180, 56, 720, 74, 37);
-    ctx.fillStyle = '#da2938';
+    // Docked candidate badge on top-right of photo ring
+    if (candidateImage) {
+      drawCircularPhoto(ctx, candidateImage, cx + 225, cy - 175, 92, 1.04);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(cx + 225, cy - 175, 94, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Top Floating Ribbon
+    drawRoundedRect(ctx, 175, 52, 730, 72, 36);
+    const ribbonGrad = ctx.createLinearGradient(175, 52, 905, 124);
+    ribbonGrad.addColorStop(0, '#c81e2b');
+    ribbonGrad.addColorStop(1, '#f42a41');
+    ctx.fillStyle = ribbonGrad;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
     ctx.lineWidth = 3;
     ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 32px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.font = '700 30px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(cardData.frameRibbon, SIZE / 2, 95);
+    ctx.fillText(cardData.frameRibbon, SIZE / 2, 89);
 
-    // Bottom White Badge Card
-    drawRoundedRect(ctx, 100, 785, 880, 235, 36);
+    // Bottom Modern White Card
+    drawRoundedRect(ctx, 88, 770, 904, 250, 34);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
 
+    // Top red-green gradient bar on bottom card
+    drawRoundedRect(ctx, 88, 770, 904, 12, 6);
+    const barGrad = ctx.createLinearGradient(88, 770, 992, 770);
+    barGrad.addColorStop(0, '#006a4e');
+    barGrad.addColorStop(0.5, '#da2938');
+    barGrad.addColorStop(1, '#006a4e');
+    ctx.fillStyle = barGrad;
+    ctx.fill();
+
+    // Supporter pill
+    drawRoundedRect(ctx, SIZE / 2 - 140, 800, 280, 42, 21);
+    ctx.fillStyle = '#fff1f2';
+    ctx.fill();
     ctx.fillStyle = '#da2938';
-    ctx.font = '700 26px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(cardData.supporterTag, SIZE / 2, 835);
+    ctx.font = '700 22px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cardData.supporterTag, SIZE / 2, 822);
 
     ctx.fillStyle = '#044e3b';
-    ctx.font = '700 50px "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cleanName, SIZE / 2, 898);
+    ctx.font = '700 50px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cleanName, SIZE / 2, 892, 820);
 
     const wardAndRole = cleanRole ? `${cleanRole} • ${supporterWard}` : supporterWard;
-    drawRoundedRect(ctx, 240, 940, 600, 52, 26);
+    drawRoundedRect(ctx, 210, 938, 660, 54, 27);
     ctx.fillStyle = '#006a4e';
     ctx.fill();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '600 24px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(wardAndRole, SIZE / 2, 967);
+    ctx.font = '700 24px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(wardAndRole, SIZE / 2, 966, 610);
   } else {
-    // Support Poster Template (1080x1080)
+    // Studio Support Poster Template (1080x1080)
     const bgGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-    bgGrad.addColorStop(0, '#022c22');
+    bgGrad.addColorStop(0, '#02241b');
     bgGrad.addColorStop(0.55, '#044e3b');
-    bgGrad.addColorStop(1, '#006a4e');
+    bgGrad.addColorStop(1, '#580d17');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Subtle grid dots
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    for (let gx = 40; gx < SIZE; gx += 44) {
-      for (let gy = 40; gy < SIZE; gy += 44) {
-        ctx.beginPath();
-        ctx.arc(gx, gy, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
+    // Subtle architectural grid lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1.5;
+    for (let pos = 54; pos < SIZE; pos += 54) {
+      ctx.beginPath();
+      ctx.moveTo(pos, 0);
+      ctx.lineTo(pos, SIZE);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, pos);
+      ctx.lineTo(SIZE, pos);
+      ctx.stroke();
     }
 
-    // Candidate portrait emblem on right
-    drawCandidateEmblem(ctx, candidateImage, 790, 405, 225);
+    // Soft top-left emerald glow
+    const leftGlow = ctx.createRadialGradient(180, 220, 20, 180, 220, 420);
+    leftGlow.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+    leftGlow.addColorStop(1, 'rgba(16, 185, 129, 0)');
+    ctx.fillStyle = leftGlow;
+    ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Top left red pill badge
-    drawRoundedRect(ctx, 56, 52, 330, 58, 29);
-    ctx.fillStyle = '#da2938';
+    // Top-left red badge
+    drawRoundedRect(ctx, 54, 48, 330, 56, 28);
+    const pillGrad = ctx.createLinearGradient(54, 48, 384, 104);
+    pillGrad.addColorStop(0, '#c81e2b');
+    pillGrad.addColorStop(1, '#f42a41');
+    ctx.fillStyle = pillGrad;
     ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 25px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.font = '700 24px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(cardData.topLeftBadge, 221, 82);
+    ctx.fillText(cardData.topLeftBadge, 219, 77);
 
-    // Top right constituency label
+    // Top-right glass constituency pill (clear of medallion below it)
+    drawRoundedRect(ctx, 646, 48, 380, 56, 28);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
     ctx.fillStyle = '#b7ebd6';
-    ctx.font = '600 25px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(cardData.topRightArea, SIZE - 56, 82);
+    ctx.font = '700 23px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(cardData.topRightArea, 836, 77);
+
+    // Larger candidate portrait medallion cleanly positioned below top pill
+    drawCandidateEmblem(ctx, candidateImage, 782, 390, 245);
 
     // Candidate role + name on left
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#fde047';
-    ctx.font = '600 30px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(cardData.candidateRoleTag, 58, 215);
+    ctx.font = '700 29px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cardData.candidateRoleTag, 56, 200);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 76px "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cardData.candidateFirstName, 58, 305);
+    ctx.font = '700 72px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cardData.candidateFirstName, 56, 285);
 
-    ctx.fillStyle = '#a9e3cb';
-    ctx.font = '700 76px "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cardData.candidateLastName, 58, 392);
+    ctx.fillStyle = '#9ee8c8';
+    ctx.font = '700 72px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cardData.candidateLastName, 56, 368);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '600 26px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(cardData.candidateAreaLine, 58, 448);
-
-    // Quote callout box
-    drawRoundedRect(ctx, 58, 495, 500, 152, 22);
-    ctx.fillStyle = 'rgba(2, 44, 34, 0.72)';
+    // Red-green accent bar under candidate name
+    drawRoundedRect(ctx, 56, 392, 160, 7, 3.5);
+    const lineGrad = ctx.createLinearGradient(56, 392, 216, 392);
+    lineGrad.addColorStop(0, '#f42a41');
+    lineGrad.addColorStop(1, '#34d399');
+    ctx.fillStyle = lineGrad;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '600 25px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cardData.candidateAreaLine, 56, 442);
+
+    // Modern Glass Quote Card with Crimson Left Stripe
+    drawRoundedRect(ctx, 54, 480, 466, 152, 24);
+    ctx.fillStyle = 'rgba(2, 36, 27, 0.72)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    drawRoundedRect(ctx, 54, 500, 8, 112, 4);
+    ctx.fillStyle = '#f42a41';
+    ctx.fill();
+
     ctx.fillStyle = '#f8faf8';
-    ctx.font = '500 25px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    wrapText(ctx, cardData.posterQuote, 84, 548, 448, 38, 3);
+    ctx.font = '500 24px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    wrapText(ctx, cardData.posterQuote, 82, 534, 418, 37, 3);
 
     // Bottom White Supporter Card
-    drawRoundedRect(ctx, 52, 685, 976, 338, 38);
+    drawRoundedRect(ctx, 50, 678, 980, 350, 38);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
 
-    // Circular supporter photo with red & green rings
+    // Subtle top gradient accent on supporter card
+    drawRoundedRect(ctx, 50, 678, 980, 12, 6);
+    const cardTopGrad = ctx.createLinearGradient(50, 678, 1030, 678);
+    cardTopGrad.addColorStop(0, '#006a4e');
+    cardTopGrad.addColorStop(0.5, '#da2938');
+    cardTopGrad.addColorStop(1, '#006a4e');
+    ctx.fillStyle = cardTopGrad;
+    ctx.fill();
+
+    // Circular supporter photo with dual emerald + crimson rings
     const avatarCx = 232;
-    const avatarCy = 854;
+    const avatarCy = 856;
     const avatarRadius = 132;
 
     ctx.strokeStyle = '#006a4e';
     ctx.lineWidth = 10;
     ctx.beginPath();
-    ctx.arc(avatarCx, avatarCy, avatarRadius + 14, 0, Math.PI * 2);
+    ctx.arc(avatarCx, avatarCy, avatarRadius + 15, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.strokeStyle = '#da2938';
@@ -306,35 +411,43 @@ export async function renderSupportCardToBlob({
     // Supporter info on right
     const textX = 415;
     ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
+    ctx.textBaseline = 'middle';
 
+    // Red pill tag for "গর্বিত সমর্থক"
+    drawRoundedRect(ctx, textX, 732, 210, 40, 20);
+    ctx.fillStyle = '#fff1f2';
+    ctx.fill();
     ctx.fillStyle = '#da2938';
-    ctx.font = '700 26px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(cardData.supporterTag, textX, 765);
+    ctx.font = '700 22px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(cardData.supporterTag, textX + 20, 753);
 
+    ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#044e3b';
-    ctx.font = '700 54px "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cleanName, textX, 835, 570);
+    ctx.font = '700 54px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cleanName, textX, 838, 570);
 
     if (cleanRole) {
       ctx.fillStyle = '#5a7067';
-      ctx.font = '600 26px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(cleanRole, textX, 882, 570);
+      ctx.font = '600 26px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(cleanRole, textX, 886, 570);
     }
 
-    // Ward green badge
-    const wardBadgeY = cleanRole ? 912 : 885;
+    // Ward green gradient badge
+    const wardBadgeY = cleanRole ? 916 : 890;
     const wardText = `${supporterWard} • ${cardData.candidateFirstName} ${cardData.candidateLastName}`;
-    ctx.font = '700 24px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-    const badgeWidth = Math.min(Math.max(ctx.measureText(wardText).width + 54, 240), 570);
+    ctx.font = '700 24px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    const badgeWidth = Math.min(Math.max(ctx.measureText(wardText).width + 58, 250), 575);
 
     drawRoundedRect(ctx, textX, wardBadgeY, badgeWidth, 54, 27);
-    ctx.fillStyle = '#006a4e';
+    const wardGrad = ctx.createLinearGradient(textX, wardBadgeY, textX + badgeWidth, wardBadgeY);
+    wardGrad.addColorStop(0, '#044e3b');
+    wardGrad.addColorStop(1, '#006a4e');
+    ctx.fillStyle = wardGrad;
     ctx.fill();
 
     ctx.fillStyle = '#ffffff';
     ctx.textBaseline = 'middle';
-    ctx.fillText(wardText, textX + 27, wardBadgeY + 28, badgeWidth - 40);
+    ctx.fillText(wardText, textX + 28, wardBadgeY + 28, badgeWidth - 44);
   }
 
   return new Promise((resolve) => {
