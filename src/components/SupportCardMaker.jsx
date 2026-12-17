@@ -445,10 +445,10 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
 
                   {/* Top Row Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-3 py-1 text-[9.5px] font-bold text-white shadow-sm sm:text-xs">
+                    <span className="max-w-[58%] truncate rounded-full bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-2.5 py-1 text-[9px] font-bold text-white shadow-sm sm:px-3 sm:text-[11px]">
                       {cardData.topLeftBadge}
                     </span>
-                    <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-right text-[9.5px] font-bold text-[#b7ebd6] backdrop-blur-xs sm:text-xs">
+                    <span className="shrink-0 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-right text-[9px] font-bold text-[#b7ebd6] backdrop-blur-xs sm:px-3 sm:text-[11px]">
                       {cardData.topRightArea}
                     </span>
                   </div>

@@ -7,6 +7,7 @@ import {
   InitiativesSection,
   JourneySection,
   PageBanner,
+  VideosSection,
   VisionSection,
 } from '../components/PortfolioSections';
 import { SupportCardMaker } from '../components/SupportCardMaker';
@@ -15,6 +16,11 @@ export function HomePage({ content }) {
   return (
     <>
       <HeroSection content={content} />
+      <VideosSection
+        videos={content.videos}
+        limit={3}
+        actionLink={{ to: '/events', label: content.videos?.viewAllLabel }}
+      />
       <AboutSection
         about={content.about}
         actionLink={{ to: '/about', label: content.homeSections.readJourney }}
@@ -84,6 +90,7 @@ export function EventsPage({ content }) {
         title={content.events.title}
         subtitle={content.events.subtitle}
       />
+      <VideosSection videos={content.videos} showWhenEmpty />
       <EventsSection events={content.events} showHeader={false} />
     </>
   );

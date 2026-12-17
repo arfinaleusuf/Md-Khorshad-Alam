@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAppData } from '../context/useAppData';
 import {
   ArrowRightIcon,
   CheckIcon,
   ClockIcon,
+  CloseIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
   PillarIcon,
+  PlayIcon,
 } from './Icons';
 import { LanguageToggle } from './LanguageToggle';
 import { Reveal } from './Motion';
@@ -412,7 +415,143 @@ export function EventsSection({ events, showHeader = true }) {
   );
 }
 
+export function VideosSection({
+  videos,
+  limit = null,
+  actionLink = null,
+  showWhenEmpty = false,
+}) {
+  const [activeVideo, setActiveVideo] = useState(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
+
+  const items = videos?.items || [];
+  if (items.length === 0 && !showWhenEmpty) {
+    return null;
+  }
+
+  const visibleItems = limit ? items.slice(0, limit) : items;
+
+  return (
+    <section id="videos" className="py-16 sm:py-21">
+      <div className="mx-auto w-full max-w-[1180px] px-5">
+        <SectionHeader
+          eyebrow={videos.eyebrow}
+          title={videos.title}
+          subtitle={videos.subtitle}
+          centered
+        />
+
+        {visibleItems.length === 0 ? (
+          <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-border-strong bg-white p-8 text-center text-sm font-medium text-ink-500">
+            {videos.emptyText}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map((vid, idx) => (
+              <Reveal key={vid.videoId || vid.id} delay={idx * 80}>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(vid)}
+                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-border-soft bg-white text-left shadow-[0_4px_16px_rgba(4,78,59,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(4,78,59,0.14)]"
+                >
+                  <div className="relative aspect-video w-full overflow-hidden bg-civic-green-950">
+                    <img
+                      src={vid.thumbnail || `https://i.ytimg.com/vi/${vid.videoId}/hqdefault.jpg`}
+                      alt={vid.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/35">
+                      <span className="grid h-14 w-14 place-items-center rounded-full bg-civic-red-600 text-white shadow-[0_10px_25px_rgba(218,41,56,0.45)] ring-4 ring-white/30 transition group-hover:scale-110">
+                        <PlayIcon size={22} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <h3 className="line-clamp-2 text-[1.02rem] leading-snug font-bold text-ink-900 group-hover:text-civic-green-800">
+                      {vid.title}
+                    </h3>
+                    <div className="flex items-center justify-between gap-2 border-t border-border-soft pt-3 text-xs font-semibold text-ink-500">
+                      <span>
+                        {vid.publishedAt
+                          ? new Date(vid.publishedAt).toLocaleDateString()
+                          : ''}
+                      </span>
+                      <span className="text-civic-red-600">{videos.watchLabel} →</span>
+                    </div>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        {actionLink && items.length > 0 && (
+          <div className="mt-10 text-center">
+            <Link
+              to={actionLink.to}
+              className="inline-flex items-center gap-2 rounded-lg bg-civic-green-800 px-6 py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,106,78,0.22)] transition hover:-translate-y-0.5 hover:bg-civic-green-900"
+            >
+              <span>{actionLink.label}</span>
+              <ArrowRightIcon />
+            </Link>
+          </div>
+        )}
+      </div>
+
+      {/* Interactive YouTube Player Modal */}
+      {activeVideo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+          onClick={() => setActiveVideo(null)}
+        >
+          <div
+            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-civic-green-950 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-3.5 text-white">
+              <h3 className="truncate font-display text-base font-bold sm:text-lg">
+                {activeVideo.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video"
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg bg-white/10 text-white transition hover:bg-civic-red-600"
+              >
+                <CloseIcon size={20} />
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                className="h-full w-full"
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1&rel=0`}
+                title={activeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function ContactSection({ contact, showHeader = true }) {
+  const { addCitizenMessage } = useAppData();
   const [formState, setFormState] = useState({
     name: '',
     phone: '',
@@ -421,23 +560,43 @@ export function ContactSection({ contact, showHeader = true }) {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormState((prev) => ({ ...prev, [name]: value }));
     if (submitted) setSubmitted(false);
+    if (submitError) setSubmitError('');
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
-    setFormState({
-      name: '',
-      phone: '',
-      ward: '',
-      topicIndex: '0',
-      message: '',
+    setSubmitting(true);
+    setSubmitError('');
+    setSubmitted(false);
+
+    const result = await addCitizenMessage({
+      name: formState.name,
+      phone: formState.phone,
+      ward: formState.ward,
+      topic: contact.form.topics[Number(formState.topicIndex)] || contact.form.topics[0],
+      message: formState.message,
     });
+
+    setSubmitting(false);
+    if (result.ok) {
+      setSubmitted(true);
+      setFormState({
+        name: '',
+        phone: '',
+        ward: '',
+        topicIndex: '0',
+        message: '',
+      });
+    } else {
+      setSubmitError(result.error || 'Could not send message. Please try again.');
+    }
   };
 
   return (
@@ -632,13 +791,23 @@ export function ContactSection({ contact, showHeader = true }) {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-civic-green-800 px-6 py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,106,78,0.22)] transition hover:-translate-y-0.5 hover:bg-civic-green-900"
+                  disabled={submitting}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-civic-green-800 px-6 py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,106,78,0.22)] transition hover:-translate-y-0.5 hover:bg-civic-green-900 disabled:opacity-65"
                 >
-                  <span>{contact.form.submitBtn}</span>
+                  <span>{submitting ? '...' : contact.form.submitBtn}</span>
                   <ArrowRightIcon />
                 </button>
               </div>
             </div>
+
+            {submitError && (
+              <div
+                className="mt-4 rounded-lg border border-civic-red-600/35 bg-civic-red-50 px-4 py-3.5 text-[14.5px] font-semibold text-civic-red-700"
+                role="alert"
+              >
+                {submitError}
+              </div>
+            )}
 
             {submitted && (
               <div
@@ -692,6 +861,8 @@ export function HomeCtaBanner({ cta }) {
 }
 
 export function Footer({ content, lang, onToggleLang }) {
+  const { isAdmin } = useAppData();
+
   return (
     <footer className="border-t-4 border-civic-red-600 bg-civic-green-950 pt-13 pb-28 text-white/85 md:pb-7">
       <div className="mx-auto w-full max-w-[1180px] px-5">
@@ -742,8 +913,20 @@ export function Footer({ content, lang, onToggleLang }) {
                   {content.contact.info.emailVal}
                 </a>
               </li>
-              <li className="pt-1.5">
+              <li className="flex flex-wrap items-center gap-3 pt-1.5">
                 <LanguageToggle lang={lang} onToggleLang={onToggleLang} />
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white/90 transition hover:border-civic-red-500 hover:bg-civic-red-600"
+                >
+                  {isAdmin
+                    ? lang === 'bn'
+                      ? 'অ্যাডমিন প্যানেল (সক্রিয়)'
+                      : 'Admin Panel (Active)'
+                    : lang === 'bn'
+                      ? 'অ্যাডমিন লগইন'
+                      : 'Admin Login'}
+                </Link>
               </li>
             </ul>
           </div>

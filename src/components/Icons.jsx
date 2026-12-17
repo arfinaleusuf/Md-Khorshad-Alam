@@ -314,3 +314,11 @@ export function NewspaperIcon({ size = 20 }) {
     </svg>
   );
 }
+
+export function PlayIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="6 3 20 12 6 21 6 3" />
+    </svg>
+  );
+}

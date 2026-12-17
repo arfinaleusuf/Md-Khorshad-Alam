@@ -295,21 +295,25 @@ export async function renderSupportCardToBlob({
     ctx.fillStyle = leftGlow;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Top-left red badge
-    drawRoundedRect(ctx, 54, 48, 330, 56, 28);
-    const pillGrad = ctx.createLinearGradient(54, 48, 384, 104);
+    // Top-left red badge (auto-sized to fit longer slogans cleanly)
+    ctx.font = '700 21px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    const leftPillW = Math.min(Math.max(ctx.measureText(cardData.topLeftBadge).width + 44, 240), 560);
+    drawRoundedRect(ctx, 54, 48, leftPillW, 54, 27);
+    const pillGrad = ctx.createLinearGradient(54, 48, 54 + leftPillW, 102);
     pillGrad.addColorStop(0, '#c81e2b');
     pillGrad.addColorStop(1, '#f42a41');
     ctx.fillStyle = pillGrad;
     ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 24px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(cardData.topLeftBadge, 219, 77);
+    ctx.fillText(cardData.topLeftBadge, 54 + leftPillW / 2, 76, leftPillW - 30);
 
-    // Top-right glass constituency pill (clear of medallion below it)
-    drawRoundedRect(ctx, 646, 48, 380, 56, 28);
+    // Top-right glass constituency pill (auto-sized & right-aligned)
+    ctx.font = '700 21px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+    const rightPillW = Math.min(Math.max(ctx.measureText(cardData.topRightArea).width + 44, 240), 380);
+    const rightPillX = SIZE - 54 - rightPillW;
+    drawRoundedRect(ctx, rightPillX, 48, rightPillW, 54, 27);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
     ctx.fill();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
@@ -317,9 +321,8 @@ export async function renderSupportCardToBlob({
     ctx.stroke();
 
     ctx.fillStyle = '#b7ebd6';
-    ctx.font = '700 23px "Noto Sans Bengali", "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(cardData.topRightArea, 836, 77);
+    ctx.fillText(cardData.topRightArea, rightPillX + rightPillW / 2, 76, rightPillW - 30);
 
     // Larger candidate portrait medallion cleanly positioned below top pill
     drawCandidateEmblem(ctx, candidateImage, 782, 390, 245);

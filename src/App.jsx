@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowRightIcon, NewspaperIcon } from './components/Icons';
+import { ArrowRightIcon, NewspaperIcon, ShieldCheckIcon } from './components/Icons';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/PortfolioSections';
-import { portfolioData } from './data/portfolioData';
+import { AppDataProvider } from './context/AppDataContext';
+import { useAppData } from './context/useAppData';
+import { AdminPage } from './pages/AdminPage';
 import {
   AboutPage,
   ContactPage,
@@ -29,7 +31,7 @@ function ScrollToTop() {
 
 function FloatingUpdatesPill({ label }) {
   const { pathname } = useLocation();
-  if (pathname === '/events') return null;
+  if (pathname === '/events' || pathname === '/admin') return null;
 
   const isHome = pathname === '/';
 
@@ -68,8 +70,35 @@ function FloatingUpdatesPill({ label }) {
   );
 }
 
+function AdminSessionDock({ lang }) {
+  const { isAdmin, logoutAdmin } = useAppData();
+  const { pathname } = useLocation();
+  if (!isAdmin || pathname === '/admin') return null;
+
+  return (
+    <div className="fixed bottom-24 left-4 z-40 flex items-center gap-2 rounded-full border border-civic-green-800/30 bg-white/95 px-3 py-1.5 text-xs font-bold text-ink-900 shadow-lg backdrop-blur-md md:bottom-6 md:left-6">
+      <Link
+        to="/admin"
+        className="inline-flex items-center gap-1.5 text-civic-green-800 hover:underline"
+      >
+        <ShieldCheckIcon size={15} />
+        <span>{lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel'}</span>
+      </Link>
+      <span className="text-border-strong">|</span>
+      <button
+        type="button"
+        onClick={logoutAdmin}
+        className="cursor-pointer text-civic-red-600 hover:underline"
+      >
+        {lang === 'bn' ? 'লগআউট' : 'Exit Admin'}
+      </button>
+    </div>
+  );
+}
+
 function AppShell() {
   const { pathname } = useLocation();
+  const { siteData } = useAppData();
   const [lang, setLang] = useState(() => {
     try {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
@@ -79,7 +108,7 @@ function AppShell() {
     }
   });
 
-  const content = portfolioData[lang];
+  const content = siteData[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -105,12 +134,14 @@ function AppShell() {
             <Route path="/events" element={<EventsPage content={content} />} />
             <Route path="/support-card" element={<SupportCardPage content={content} />} />
             <Route path="/contact" element={<ContactPage content={content} />} />
+            <Route path="/admin" element={<AdminPage lang={lang} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
       </main>
       <Footer content={content} lang={lang} onToggleLang={setLang} />
       <FloatingUpdatesPill label={content.hero.floatingNewsLabel} />
+      <AdminSessionDock lang={lang} />
       <MobileBottomNav items={content.mobileDock} />
     </div>
   );
@@ -118,9 +149,11 @@ function AppShell() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <AppDataProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </AppDataProvider>
   );
 }
 
