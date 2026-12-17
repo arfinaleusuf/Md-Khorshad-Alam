@@ -1,6 +1,6 @@
 export const portfolioData = {
   bn: {
-    metaTitle: 'মোঃ খোরশেদ আলম | চেয়ারম্যান পদপ্রার্থী — ৪ নং বদলকোট ইউনিয়ন',
+    metaTitle: 'মোঃ খোরশেদ আলম (বিডিআর) | চেয়ারম্যান পদপ্রার্থী — ৪ নং বদলকোট ইউনিয়ন',
     topBar: {
       constituency: '৪ নং বদলকোট ইউনিয়ন • জনসেবা কেন্দ্র',
       hours: 'সাক্ষাৎ সময়: শনি – বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৬টা',
@@ -8,7 +8,7 @@ export const portfolioData = {
       motto: 'লাল-সবুজের চেতনায় জনগণের সেবা',
     },
     nav: {
-      name: 'মোঃ খোরশেদ আলম',
+      name: 'মোঃ খোরশেদ আলম (বিডিআর)',
       role: 'চেয়ারম্যান পদপ্রার্থী • ৪ নং বদলকোট ইউনিয়ন',
       links: [
         { to: '/', label: 'হোম' },
@@ -20,13 +20,20 @@ export const portfolioData = {
       ],
       cta: 'সমর্থন কার্ড',
     },
+    mobileDock: [
+      { to: '/', label: 'হোম', icon: 'home' },
+      { to: '/about', label: 'পরিচিতি', icon: 'about' },
+      { to: '/support-card', label: 'কার্ড', icon: 'card', featured: true },
+      { to: '/vision', label: 'ইশতেহার', icon: 'vision' },
+      { to: '/contact', label: 'যোগাযোগ', icon: 'contact' },
+    ],
     supportCard: {
       eyebrow: 'ডিজিটাল প্রচারণা ক্যাম্পেইন',
       titleStart: 'আপনার',
       titleHighlight: 'ডিজিটাল সমর্থন কার্ড',
       titleEnd: 'তৈরি করুন',
       subtitle:
-        'শুধু আপনার ছবি আর নাম দিন — মোঃ খোরশেদ আলম-এর সমর্থনে আপনার নিজের পোস্টার সাথে সাথে তৈরি হয়ে যাবে। ডাউনলোড করে ফেসবুক বা হোয়াটসঅ্যাপে শেয়ার করুন।',
+        'শুধু আপনার ছবি আর নাম দিন — মোঃ খোরশেদ আলম (বিডিআর)-এর সমর্থনে আপনার নিজের পোস্টার সাথে সাথে তৈরি হয়ে যাবে। ডাউনলোড করে ফেসবুক বা হোয়াটসঅ্যাপে শেয়ার করুন।',
       step1Title: '১. ডিজাইন বেছে নিন',
       templates: [
         {
@@ -68,13 +75,13 @@ export const portfolioData = {
       topRightArea: '৪ নং বদলকোট ইউনিয়ন',
       candidateRoleTag: 'চেয়ারম্যান পদপ্রার্থী',
       candidateFirstName: 'মোঃ খোরশেদ',
-      candidateLastName: 'আলম',
+      candidateLastName: 'আলম (বিডিআর)',
       candidateAreaLine: '৪ নং বদলকোট ইউনিয়ন',
-      posterQuote: '“সততা ও উন্নয়নের পথে একসাথে মোঃ খোরশেদ আলম-এর পাশে থাকুন”',
+      posterQuote: '“সততা ও উন্নয়নের পথে একসাথে মোঃ খোরশেদ আলম (বিডিআর)-এর পাশে থাকুন”',
       supporterTag: 'গর্বিত সমর্থক',
       defaultSupporterName: 'আপনার নাম',
       defaultPhotoText: 'আপনার ছবি',
-      frameRibbon: 'মোঃ খোরশেদ আলম-এর সমর্থনে',
+      frameRibbon: 'মোঃ খোরশেদ আলম (বিডিআর)-এর সমর্থনে',
       downloadBtn: 'ডাউনলোড',
       downloadingBtn: 'তৈরি হচ্ছে...',
       shareBtn: 'শেয়ার করুন',
@@ -82,7 +89,7 @@ export const portfolioData = {
       copiedCaptionBtn: 'ক্যাপশন কপি হয়েছে!',
       shareFallbackNotice: 'লিংক ও ক্যাপশন কপি করা হয়েছে — এখন ফেসবুক বা হোয়াটসঅ্যাপে পেস্ট করুন!',
       captionTemplate:
-        'সততা, স্বচ্ছতা ও টেকসই উন্নয়নের পথে আমি আছি মোঃ খোরশেদ আলম-এর সাথে! আপনিও আপনার ডিজিটাল সমর্থন কার্ড তৈরি করুন।\n\n— {name}{rolePart} ({ward})\n#মোঃ_খোরশেদ_আলম #সবার_আগে_বাংলাদেশ #জনসেবা',
+        'সততা, স্বচ্ছতা ও টেকসই উন্নয়নের পথে আমি আছি মোঃ খোরশেদ আলম (বিডিআর)-এর সাথে! আপনিও আপনার ডিজিটাল সমর্থন কার্ড তৈরি করুন।\n\n— {name}{rolePart} ({ward})\n#মোঃ_খোরশেদ_আলম #সবার_আগে_বাংলাদেশ #জনসেবা',
     },
     homeSections: {
       viewAllManifesto: 'সম্পূর্ণ ৬ দফা ইশতেহার দেখুন',
@@ -95,7 +102,7 @@ export const portfolioData = {
     },
     hero: {
       badge: 'মানুষের অধিকার, স্বচ্ছতা ও টেকসই উন্নয়নের অঙ্গীকার',
-      name: 'মোঃ খোরশেদ আলম',
+      name: 'মোঃ খোরশেদ আলম (বিডিআর)',
       designation: 'চেয়ারম্যান পদপ্রার্থী • ৪ নং বদলকোট ইউনিয়ন',
       summary:
         'একটি ন্যায়ভিত্তিক, দুর্নীতিমুক্ত ও সমৃদ্ধ সমাজ গঠনের লক্ষ্যে দীর্ঘদিন ধরে মানুষের কল্যাণে কাজ করে যাচ্ছি। আধুনিক শিক্ষা, সহজলভ্য স্বাস্থ্যসেবা, কর্মসংস্থান ও নাগরিক মর্যাদা নিশ্চিত করাই আমার রাজনীতির মূল লক্ষ্য।',
@@ -112,6 +119,11 @@ export const portfolioData = {
       constituencyName: '৪ নং বদলকোট ইউনিয়ন',
       supportCardCta: 'ডিজিটাল সমর্থন কার্ড তৈরি করুন',
       floatingNewsLabel: 'সাম্প্রতিক খবর ও কার্যক্রম',
+      mobilePill: 'সবার আগে বাংলাদেশ',
+      mobileBlessing: 'আসন্ন ইউনিয়ন পরিষদ নির্বাচনে আপনাদের দোয়া ও সমর্থন প্রত্যাশী',
+      mobileRole: 'চেয়ারম্যান পদপ্রার্থী',
+      mobileFirstName: 'মোঃ খোরশেদ',
+      mobileLastName: 'আলম (বিডিআর)',
       tiles: [
         {
           id: 'wards',
@@ -157,17 +169,17 @@ export const portfolioData = {
     },
     stats: [
       {
-        value: '১৫+',
+        value: '২০+',
         label: 'বছরের জনসেবা',
         note: 'মাঠপর্যায়ে সক্রিয় রাজনৈতিক ও সামাজিক নেতৃত্ব',
       },
       {
-        value: '১২,০০০+',
+        value: '১০,০০০+',
         label: 'উপকৃত পরিবার',
         note: 'শিক্ষা বৃত্তি, চিকিৎসা সহায়তা ও ত্রাণ কার্যক্রম',
       },
       {
-        value: '৪৫+',
+        value: '২৫+',
         label: 'উন্নয়ন প্রকল্প',
         note: 'সড়ক সংস্কার, ড্রেনেজ ও কমিউনিটি অবকাঠামো',
       },
@@ -183,12 +195,12 @@ export const portfolioData = {
       subtitle:
         'রাজনীতি আমার কাছে কোনো পদ-পদবির বিষয় নয়; এটি সাধারণ মানুষের জীবনমান পরিবর্তনের একটি কার্যকর মাধ্যম।',
       paragraphs: [
-        'মোঃ খোরশেদ আলম দীর্ঘ দেড় দশকেরও বেশি সময় ধরে স্থানীয় উন্নয়ন, শিক্ষাবিস্তার এবং নাগরিক অধিকার রক্ষায় অগ্রণী ভূমিকা পালন করে আসছেন। ছাত্রজীবন থেকেই তিনি সামাজিক স্বেচ্ছাসেবা ও গণতান্ত্রিক আন্দোলনের সাথে যুক্ত ছিলেন।',
+        'মোঃ খোরশেদ আলম (বিডিআর) দীর্ঘ দেড় দশকেরও বেশি সময় ধরে স্থানীয় উন্নয়ন, শিক্ষাবিস্তার এবং নাগরিক অধিকার রক্ষায় অগ্রণী ভূমিকা পালন করে আসছেন। ছাত্রজীবন থেকেই তিনি সামাজিক স্বেচ্ছাসেবা ও গণতান্ত্রিক আন্দোলনের সাথে যুক্ত ছিলেন।',
         'তৃণমূলের সাধারণ মানুষের দুঃখ-দুর্দশা কাছ থেকে দেখার অভিজ্ঞতা থেকেই তিনি প্রতিটি ওয়ার্ড ও মহল্লায় স্বচ্ছ প্রশাসন, নিরাপদ সড়ক, মাদকমুক্ত সমাজ এবং তরুণদের জন্য দক্ষতা উন্নয়ন কেন্দ্র গড়ে তোলার উদ্যোগ গ্রহণ করেছেন।',
       ],
       quote:
         '“আমরা এমন একটি জনপদ গড়তে চাই, যেখানে প্রতিটি নাগরিক ভয়হীনভাবে কথা বলবে, সমান সুযোগ পাবে এবং উন্নয়নের সুফল সবার ঘরে পৌঁছাবে।”',
-      quoteAuthor: '— মোঃ খোরশেদ আলম',
+      quoteAuthor: '— মোঃ খোরশেদ আলম (বিডিআর)',
       pillars: [
         {
           title: 'স্বচ্ছতা ও জবাবদিহিতা',
@@ -421,16 +433,16 @@ export const portfolioData = {
         officeLabel: 'প্রধান কার্যালয়',
         officeVal: '৪ নং বদলকোট ইউনিয়ন জনসেবা কেন্দ্র',
         phoneLabel: 'ফোন / হটলাইন',
-        phoneVal: '+৮৮০ ১৭০০-০০০০০০',
+        phoneVal: '+৮৮০১৬১৭৭৭৮০৯০',
         emailLabel: 'ইমেইল',
         emailVal: 'contact@khorshadalam.org',
         hoursLabel: 'সাক্ষাৎ সময়',
         hoursVal: 'শনিবার – বৃহস্পতিবার (সকাল ১০:০০ – সন্ধ্যা ৬:০০)',
       },
       socials: [
-        { label: 'ফেসবুক পেজ', href: 'https://facebook.com' },
+        { label: 'ফেসবুক পেজ', href: 'https://www.facebook.com/Khorshed.chairmancandidate' },
         { label: 'ইউটিউব চ্যানেল', href: 'https://youtube.com' },
-        { label: 'এক্স (টুইটার)', href: 'https://x.com' },
+        { label: 'ইনস্টাগ্রাম', href: 'https://instagram.com' },
       ],
       form: {
         nameLabel: 'আপনার নাম',
@@ -454,16 +466,16 @@ export const portfolioData = {
       },
     },
     footer: {
-      name: 'মোঃ খোরশেদ আলম',
+      name: 'মোঃ খোরশেদ আলম (বিডিআর)',
       desc: 'লাল-সবুজের আদর্শে অনুপ্রাণিত হয়ে একটি স্বচ্ছ, নিরাপদ ও সমৃদ্ধ ৪ নং বদলকোট ইউনিয়ন গড়ার লক্ষ্যে নিবেদিত জনসেবা পোর্টফোলিও।',
       quickTitle: 'দ্রুত নেভিগেশন',
       officeTitle: 'কার্যালয় ও সেবা',
-      copyright: '© ২০২৬ মোঃ খোরশেদ আলম। সর্বস্বত্ব সংরক্ষিত।',
+      copyright: '© ২০২৬ মোঃ খোরশেদ আলম (বিডিআর)। সর্বস্বত্ব সংরক্ষিত।',
       tagline: 'জনগণের সাথে, জনগণের পাশে।',
     },
   },
   en: {
-    metaTitle: 'Md Khorshad Alam | Chairman Candidate — 4 No. Badalkot Union',
+    metaTitle: 'Md Khorshad Alam (BDR) | Chairman Candidate — 4 No. Badalkot Union',
     topBar: {
       constituency: '4 No. Badalkot Union • Citizen Service Center',
       hours: 'Visiting Hours: Sat – Thu, 10:00 AM – 6:00 PM',
@@ -471,7 +483,7 @@ export const portfolioData = {
       motto: 'Serving the People with Red & Green Spirit',
     },
     nav: {
-      name: 'Md Khorshad Alam',
+      name: 'Md Khorshad Alam (BDR)',
       role: 'Chairman Candidate • 4 No. Badalkot Union',
       links: [
         { to: '/', label: 'Home' },
@@ -483,13 +495,20 @@ export const portfolioData = {
       ],
       cta: 'Support Card',
     },
+    mobileDock: [
+      { to: '/', label: 'Home', icon: 'home' },
+      { to: '/about', label: 'About', icon: 'about' },
+      { to: '/support-card', label: 'Card', icon: 'card', featured: true },
+      { to: '/vision', label: 'Vision', icon: 'vision' },
+      { to: '/contact', label: 'Contact', icon: 'contact' },
+    ],
     supportCard: {
       eyebrow: 'Digital Campaign',
       titleStart: 'Create Your',
       titleHighlight: 'Digital Support Card',
       titleEnd: '',
       subtitle:
-        'Just add your photo and name — your personalized support poster for Md Khorshad Alam is generated instantly. Download and share on Facebook or WhatsApp.',
+        'Just add your photo and name — your personalized support poster for Md Khorshad Alam (BDR) is generated instantly. Download and share on Facebook or WhatsApp.',
       step1Title: '1. Choose Design',
       templates: [
         {
@@ -531,13 +550,13 @@ export const portfolioData = {
       topRightArea: '4 No. Badalkot Union',
       candidateRoleTag: 'Chairman Candidate',
       candidateFirstName: 'Md Khorshad',
-      candidateLastName: 'Alam',
+      candidateLastName: 'Alam (BDR)',
       candidateAreaLine: '4 No. Badalkot Union',
-      posterQuote: '“Stand together with Md Khorshad Alam for honesty and sustainable progress”',
+      posterQuote: '“Stand together with Md Khorshad Alam (BDR) for honesty and sustainable progress”',
       supporterTag: 'PROUD SUPPORTER',
       defaultSupporterName: 'Your Name',
       defaultPhotoText: 'Your Photo',
-      frameRibbon: 'In Support of Md Khorshad Alam',
+      frameRibbon: 'In Support of Md Khorshad Alam (BDR)',
       downloadBtn: 'Download',
       downloadingBtn: 'Generating...',
       shareBtn: 'Share',
@@ -545,7 +564,7 @@ export const portfolioData = {
       copiedCaptionBtn: 'Caption Copied!',
       shareFallbackNotice: 'Link and caption copied — paste it into Facebook or WhatsApp!',
       captionTemplate:
-        'Standing with Md Khorshad Alam for transparency, service, and sustainable progress! Create your own digital support card today.\n\n— {name}{rolePart} ({ward})\n#MdKhorshadAlam #BangladeshFirst #CivicProgress',
+        'Standing with Md Khorshad Alam (BDR) for transparency, service, and sustainable progress! Create your own digital support card today.\n\n— {name}{rolePart} ({ward})\n#MdKhorshadAlam #BangladeshFirst #CivicProgress',
     },
     homeSections: {
       viewAllManifesto: 'View Full 6-Point Manifesto',
@@ -558,7 +577,7 @@ export const portfolioData = {
     },
     hero: {
       badge: 'Committed to People’s Rights, Transparency & Sustainable Growth',
-      name: 'Md Khorshad Alam',
+      name: 'Md Khorshad Alam (BDR)',
       designation: 'Chairman Candidate • 4 No. Badalkot Union',
       summary:
         'Dedicated to building a just, corruption-free, and prosperous community through active public service. My mission centers on quality education, accessible healthcare, youth employment, and civic dignity for every citizen.',
@@ -575,6 +594,11 @@ export const portfolioData = {
       constituencyName: '4 No. Badalkot Union',
       supportCardCta: 'Create Digital Support Card',
       floatingNewsLabel: 'Latest Updates',
+      mobilePill: 'Bangladesh First',
+      mobileBlessing: 'Seeking your prayers & support in the upcoming Union Parishad election',
+      mobileRole: 'Chairman Candidate',
+      mobileFirstName: 'Md Khorshad',
+      mobileLastName: 'Alam (BDR)',
       tiles: [
         {
           id: 'wards',
@@ -620,17 +644,17 @@ export const portfolioData = {
     },
     stats: [
       {
-        value: '15+',
+        value: '20+',
         label: 'Years in Public Service',
         note: 'Active grassroots political and civic leadership',
       },
       {
-        value: '12,000+',
+        value: '10,000+',
         label: 'Families Supported',
         note: 'Scholarships, medical outreach, and relief drives',
       },
       {
-        value: '45+',
+        value: '25+',
         label: 'Community Projects',
         note: 'Road repairs, drainage upgrades, and civic facilities',
       },
@@ -646,12 +670,12 @@ export const portfolioData = {
       subtitle:
         'For me, politics is never about titles—it is an instrument to meaningfully improve everyday lives.',
       paragraphs: [
-        'For over a decade and a half, Md Khorshad Alam has championed local infrastructure development, educational access, and civic rights. Beginning his public journey through student welfare and community volunteering, he has remained closely connected to everyday citizens.',
+        'For over a decade and a half, Md Khorshad Alam (BDR) has championed local infrastructure development, educational access, and civic rights. Beginning his public journey through student welfare and community volunteering, he has remained closely connected to everyday citizens.',
         'Guided by firsthand experience of grassroots challenges, his work focuses on transparent local governance, safer neighborhoods, anti-drug community action, and practical skill centers for young people.',
       ],
       quote:
         '“We aspire to build a constituency where every citizen speaks freely, accesses equal opportunity, and shares in real progress.”',
-      quoteAuthor: '— Md Khorshad Alam',
+      quoteAuthor: '— Md Khorshad Alam (BDR)',
       pillars: [
         {
           title: 'Transparency & Accountability',
@@ -884,16 +908,16 @@ export const portfolioData = {
         officeLabel: 'Main Office',
         officeVal: '4 No. Badalkot Union Citizen Service Center',
         phoneLabel: 'Phone / Hotline',
-        phoneVal: '+880 1700-000000',
+        phoneVal: '+8801617778090',
         emailLabel: 'Email',
         emailVal: 'contact@khorshadalam.org',
         hoursLabel: 'Visiting Hours',
         hoursVal: 'Saturday – Thursday (10:00 AM – 6:00 PM)',
       },
       socials: [
-        { label: 'Facebook Page', href: 'https://facebook.com' },
+        { label: 'Facebook Page', href: 'https://www.facebook.com/Khorshed.chairmancandidate' },
         { label: 'YouTube Channel', href: 'https://youtube.com' },
-        { label: 'X (Twitter)', href: 'https://x.com' },
+        { label: 'Instagram', href: 'https://instagram.com' },
       ],
       form: {
         nameLabel: 'Your Name',
@@ -917,11 +941,11 @@ export const portfolioData = {
       },
     },
     footer: {
-      name: 'Md Khorshad Alam',
+      name: 'Md Khorshad Alam (BDR)',
       desc: 'Official public service portfolio dedicated to building a transparent, safe, and prosperous 4 No. Badalkot Union inspired by the red and green spirit.',
       quickTitle: 'Quick Links',
       officeTitle: 'Office & Helpline',
-      copyright: '© 2026 Md Khorshad Alam. All rights reserved.',
+      copyright: '© 2026 Md Khorshad Alam (BDR). All rights reserved.',
       tagline: 'With the People, Beside the People.',
     },
   },

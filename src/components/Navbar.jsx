@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import candidatePortrait from '../assets/candidate-portrait.jpg';
-import { CloseIcon, MenuIcon } from './Icons';
+import { CloseIcon, MenuIcon, MoreVerticalIcon } from './Icons';
 import { LanguageToggle } from './LanguageToggle';
 
 export function Navbar({ content, lang, onToggleLang }) {
@@ -59,7 +59,7 @@ export function Navbar({ content, lang, onToggleLang }) {
 
                 <Link
                   to="/support-card"
-                  className="inline-flex items-center justify-center rounded-xl bg-civic-red-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(218,41,56,0.3)] transition hover:-translate-y-0.5 hover:bg-civic-red-700"
+                  className="btn-shimmer inline-flex items-center justify-center rounded-xl bg-civic-red-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(218,41,56,0.3)] transition hover:-translate-y-0.5 hover:bg-civic-red-700"
                 >
                   {content.nav.cta}
                 </Link>
@@ -72,15 +72,50 @@ export function Navbar({ content, lang, onToggleLang }) {
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((prev) => !prev)}
               >
-                {menuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
+                {menuOpen ? (
+                  <CloseIcon size={22} />
+                ) : (
+                  <>
+                    <span className="md:hidden">
+                      <MoreVerticalIcon size={21} />
+                    </span>
+                    <span className="hidden md:inline-flex">
+                      <MenuIcon size={22} />
+                    </span>
+                  </>
+                )}
               </button>
             </div>
           </div>
 
           {menuOpen && (
-            <div className="border-t border-border-soft pt-3 pb-4 lg:hidden">
+            <div className="animate-drawer-in border-t border-border-soft pt-3 pb-4 lg:hidden">
               <nav aria-label="Mobile navigation">
-                <ul className="mb-3.5 flex flex-col gap-1">
+                {/* Small screens (< md): show only the links not already in the bottom dock */}
+                <ul className="mb-3 grid grid-cols-2 gap-2 md:hidden">
+                  {content.nav.links
+                    .filter((item) => item.to === '/initiatives' || item.to === '/events')
+                    .map((item) => (
+                      <li key={item.to}>
+                        <NavLink
+                          to={item.to}
+                          onClick={handleLinkClick}
+                          className={({ isActive }) =>
+                            `flex min-h-[42px] items-center justify-center rounded-xl border px-3 py-2 text-center text-sm font-semibold transition ${
+                              isActive
+                                ? 'border-civic-green-800 bg-civic-green-800 text-white'
+                                : 'border-border-soft bg-[#f8faf8] text-ink-900 hover:bg-civic-green-50 hover:text-civic-green-800'
+                            }`
+                          }
+                        >
+                          {item.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                </ul>
+
+                {/* Tablet (md to < lg): show full navigation links */}
+                <ul className="mb-3.5 hidden flex-col gap-1 md:flex">
                   {content.nav.links.map((item) => (
                     <li key={item.to}>
                       <NavLink
@@ -103,7 +138,7 @@ export function Navbar({ content, lang, onToggleLang }) {
               </nav>
 
               {/* Language Switch + Photocard Maker in the same row on mobile */}
-              <div className="flex items-center justify-between gap-3 border-t border-border-soft pt-3.5 md:hidden">
+              <div className="flex items-center justify-between gap-3 border-t border-border-soft pt-3 md:hidden">
                 <LanguageToggle lang={lang} onToggleLang={onToggleLang} />
 
                 <Link

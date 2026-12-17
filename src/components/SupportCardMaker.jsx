@@ -8,6 +8,7 @@ import {
   ShareIcon,
   ShieldCheckIcon,
 } from './Icons';
+import { Reveal } from './Motion';
 
 export function SupportCardMaker({ cardData, showHeader = true }) {
   const fileInputRef = useRef(null);
@@ -145,7 +146,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
     >
       <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-5">
         {showHeader && (
-          <div className="mx-auto mb-10 max-w-[740px] text-center sm:mb-12">
+          <Reveal className="mx-auto mb-10 max-w-[740px] text-center sm:mb-12">
             <span className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-civic-red-600/20 bg-civic-red-50 px-3.5 py-1 text-[13px] font-bold tracking-wide text-civic-red-600">
               <span className="inline-block h-2 w-2 rounded-full bg-civic-red-500" aria-hidden="true" />
               <span>{cardData.eyebrow}</span>
@@ -156,11 +157,12 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               {cardData.titleEnd}
             </h2>
             <p className="text-[15.5px] text-ink-500 sm:text-[1.02rem]">{cardData.subtitle}</p>
-          </div>
+          </Reveal>
         )}
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           {/* Left Controls Card */}
+          <Reveal direction="left">
           <div className="relative overflow-hidden rounded-[24px] border border-border-soft bg-white p-5 shadow-[0_14px_38px_rgba(4,78,59,0.08)] sm:p-7">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-civic-green-800 via-civic-red-600 to-civic-green-800" />
 
@@ -341,8 +343,10 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               <span>{cardData.privacyNote}</span>
             </div>
           </div>
+          </Reveal>
 
           {/* Right Live Preview & Action Panel */}
+          <Reveal direction="right" delay={100}>
           <div className="rounded-[26px] border border-white/10 bg-gradient-to-b from-civic-green-950 to-[#011c15] p-3.5 shadow-[0_24px_55px_rgba(2,44,34,0.28)] sm:p-5">
             <div className="mb-3 flex items-center justify-between px-1 text-[11px] font-bold text-[#a9e3cb]">
               <span className="inline-flex items-center gap-1.5">
@@ -355,7 +359,10 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
             </div>
 
             {/* 1:1 Live Preview Canvas */}
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
+            <div
+              key={template}
+              className="animate-page-enter relative aspect-square w-full overflow-hidden rounded-2xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.35)]"
+            >
               {template === 'frame' ? (
                 /* Studio Template 2: Profile Frame */
                 <div
@@ -452,9 +459,9 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                       <div className="mb-0.5 text-[10px] font-bold text-yellow-300 sm:text-xs">
                         {cardData.candidateRoleTag}
                       </div>
-                      <div className="font-display text-[19px] leading-[1.08] font-bold text-white sm:text-[1.95rem]">
-                        <div className="truncate">{cardData.candidateFirstName}</div>
-                        <div className="truncate text-[#9ee8c8]">{cardData.candidateLastName}</div>
+                      <div className="font-display text-[17px] leading-[1.1] font-bold text-white sm:text-[1.72rem]">
+                        <div>{cardData.candidateFirstName}</div>
+                        <div className="text-[#9ee8c8]">{cardData.candidateLastName}</div>
                       </div>
                       <div className="my-1.5 h-1 w-16 rounded-full bg-gradient-to-r from-civic-red-500 to-emerald-400 sm:my-2 sm:w-20" />
                       <div className="text-[9.5px] font-semibold text-white/90 sm:text-xs">
@@ -529,7 +536,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
                 type="button"
                 onClick={handleDownload}
                 disabled={isDownloading}
-                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-4 py-3 text-sm font-bold text-white shadow-[0_8px_22px_rgba(218,41,56,0.38)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-65"
+                className="btn-shimmer inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-civic-red-700 to-civic-red-500 px-4 py-3 text-sm font-bold text-white shadow-[0_8px_22px_rgba(218,41,56,0.38)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-65"
               >
                 <DownloadIcon />
                 <span>
@@ -567,6 +574,7 @@ export function SupportCardMaker({ cardData, showHeader = true }) {
               </div>
             )}
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

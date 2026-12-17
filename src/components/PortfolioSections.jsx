@@ -10,10 +10,30 @@ import {
   PillarIcon,
 } from './Icons';
 import { LanguageToggle } from './LanguageToggle';
+import { Reveal } from './Motion';
+
+const BANGLA_TO_ASCII_DIGITS = {
+  '০': '0',
+  '১': '1',
+  '২': '2',
+  '৩': '3',
+  '৪': '4',
+  '৫': '5',
+  '৬': '6',
+  '৭': '7',
+  '৮': '8',
+  '৯': '9',
+};
+
+function formatTelHref(phoneText) {
+  const ascii = phoneText.replace(/[০-৯]/g, (ch) => BANGLA_TO_ASCII_DIGITS[ch] || ch);
+  const cleaned = ascii.replace(/[^\d+]/g, '');
+  return `tel:${cleaned}`;
+}
 
 export function SectionHeader({ eyebrow, title, subtitle, centered = false }) {
   return (
-    <div
+    <Reveal
       className={`mb-11 max-w-[720px] ${centered ? 'mx-auto text-center' : ''}`}
     >
       <span className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-civic-red-600/20 bg-civic-red-50 px-3.5 py-1 text-[13px] font-bold tracking-wide text-civic-red-600 uppercase">
@@ -24,7 +44,7 @@ export function SectionHeader({ eyebrow, title, subtitle, centered = false }) {
         {title}
       </h2>
       <p className="text-[1.04rem] text-ink-500">{subtitle}</p>
-    </div>
+    </Reveal>
   );
 }
 
@@ -81,7 +101,7 @@ export function AboutSection({ about, showBannerHeader = true, actionLink = null
                 subtitle={about.subtitle}
               />
             )}
-            <div className="flex flex-col gap-4 text-[1.02rem] text-ink-700">
+            <Reveal delay={80} className="flex flex-col gap-4 text-[1.02rem] text-ink-700">
               {about.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
@@ -105,31 +125,30 @@ export function AboutSection({ about, showBannerHeader = true, actionLink = null
                   </Link>
                 </div>
               )}
-            </div>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {about.pillars.map((pillar, index) => {
               const isRedAccent = index === 1 || index === 2;
               return (
-                <article
-                  key={pillar.title}
-                  className="rounded-[14px] border border-border-soft bg-white p-5.5 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition hover:-translate-y-0.5 hover:border-civic-green-700"
-                >
-                  <div
-                    className={`mb-3.5 grid h-11 w-11 place-items-center rounded-[11px] ${
-                      isRedAccent
-                        ? 'bg-civic-red-100 text-civic-red-600'
-                        : 'bg-civic-green-100 text-civic-green-800'
-                    }`}
-                  >
-                    <PillarIcon index={index} />
-                  </div>
-                  <h3 className="mb-1.5 text-[1.05rem] font-bold text-ink-900">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[14.5px] text-ink-500">{pillar.desc}</p>
-                </article>
+                <Reveal key={pillar.title} delay={index * 90}>
+                  <article className="h-full rounded-[14px] border border-border-soft bg-white p-5.5 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 hover:-translate-y-1 hover:border-civic-green-700 hover:shadow-[0_12px_26px_rgba(4,78,59,0.1)]">
+                    <div
+                      className={`mb-3.5 grid h-11 w-11 place-items-center rounded-[11px] ${
+                        isRedAccent
+                          ? 'bg-civic-red-100 text-civic-red-600'
+                          : 'bg-civic-green-100 text-civic-green-800'
+                      }`}
+                    >
+                      <PillarIcon index={index} />
+                    </div>
+                    <h3 className="mb-1.5 text-[1.05rem] font-bold text-ink-900">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[14.5px] text-ink-500">{pillar.desc}</p>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
@@ -158,34 +177,33 @@ export function VisionSection({ vision, limit = null, actionLink = null, showHea
         )}
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card) => (
-            <article
-              key={card.num}
-              className="relative flex flex-col gap-3.5 overflow-hidden rounded-[14px] border border-border-soft bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-civic-green-800 before:to-civic-red-600"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="rounded-full border border-civic-red-600/20 bg-civic-red-50 px-2.5 py-0.5 font-num text-sm font-bold tabular-nums text-civic-red-600">
-                  {card.num}
-                </span>
-                <span className="text-civic-green-800">
-                  <CheckIcon size={20} />
-                </span>
-              </div>
-              <h3 className="text-[1.15rem] font-bold text-ink-900">{card.title}</h3>
-              <ul className="flex flex-col gap-2">
-                {card.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2 text-[14.5px] text-ink-700"
-                  >
-                    <span className="mt-0.5 shrink-0 text-civic-green-800">
-                      <CheckIcon size={16} />
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+          {cards.map((card, idx) => (
+            <Reveal key={card.num} delay={idx * 85}>
+              <article className="relative flex h-full flex-col gap-3.5 overflow-hidden rounded-[14px] border border-border-soft bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-civic-green-800 before:to-civic-red-600 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(4,78,59,0.1)]">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full border border-civic-red-600/20 bg-civic-red-50 px-2.5 py-0.5 font-num text-sm font-bold tabular-nums text-civic-red-600">
+                    {card.num}
+                  </span>
+                  <span className="text-civic-green-800">
+                    <CheckIcon size={20} />
+                  </span>
+                </div>
+                <h3 className="text-[1.15rem] font-bold text-ink-900">{card.title}</h3>
+                <ul className="flex flex-col gap-2">
+                  {card.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-[14.5px] text-ink-700"
+                    >
+                      <span className="mt-0.5 shrink-0 text-civic-green-800">
+                        <CheckIcon size={16} />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
 
@@ -247,36 +265,35 @@ export function InitiativesSection({ initiatives, showHeader = true, limit = nul
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleItems.map((item) => (
-            <article
-              key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-[14px] border border-border-soft bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(4,78,59,0.09)]"
-            >
-              <div>
-                <div className="mb-3.5 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-civic-green-100 px-3 py-1 text-xs font-bold text-civic-green-900">
-                    {item.categoryLabel}
-                  </span>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      item.status === 'done'
-                        ? 'bg-[#e6f4ef] text-[#044e3b]'
-                        : 'bg-civic-red-100 text-civic-red-700'
-                    }`}
-                  >
-                    {item.status === 'done'
-                      ? initiatives.statusDone
-                      : initiatives.statusOngoing}
-                  </span>
+          {visibleItems.map((item, idx) => (
+            <Reveal key={`${selectedCategory}-${item.id}`} delay={idx * 75}>
+              <article className="flex h-full flex-col justify-between gap-4 rounded-[14px] border border-border-soft bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(4,78,59,0.1)]">
+                <div>
+                  <div className="mb-3.5 flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-civic-green-100 px-3 py-1 text-xs font-bold text-civic-green-900">
+                      {item.categoryLabel}
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        item.status === 'done'
+                          ? 'bg-[#e6f4ef] text-[#044e3b]'
+                          : 'bg-civic-red-100 text-civic-red-700'
+                      }`}
+                    >
+                      {item.status === 'done'
+                        ? initiatives.statusDone
+                        : initiatives.statusOngoing}
+                    </span>
+                  </div>
+                  <h3 className="mb-2 text-[1.12rem] font-bold text-ink-900">{item.title}</h3>
+                  <p className="text-[14.5px] text-ink-500">{item.desc}</p>
                 </div>
-                <h3 className="mb-2 text-[1.12rem] font-bold text-ink-900">{item.title}</h3>
-                <p className="text-[14.5px] text-ink-500">{item.desc}</p>
-              </div>
-              <div className="flex items-center gap-2 border-t border-dashed border-border-strong pt-3.5 text-[13.5px] font-bold text-civic-green-800">
-                <CheckIcon size={16} />
-                <span>{item.impact}</span>
-              </div>
-            </article>
+                <div className="flex items-center gap-2 border-t border-dashed border-border-strong pt-3.5 text-[13.5px] font-bold text-civic-green-800">
+                  <CheckIcon size={16} />
+                  <span>{item.impact}</span>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
@@ -314,7 +331,7 @@ export function JourneySection({ journey }) {
           {journey.milestones.map((item, idx) => {
             const isOdd = idx % 2 === 0;
             return (
-              <div key={item.year} className="relative pl-16">
+              <Reveal key={item.year} delay={idx * 100} className="relative pl-16">
                 <span
                   className={`absolute top-5 left-[11px] h-6 w-6 rounded-full border-4 border-white ${
                     isOdd
@@ -323,14 +340,14 @@ export function JourneySection({ journey }) {
                   }`}
                   aria-hidden="true"
                 />
-                <article className="rounded-[14px] border border-border-soft bg-white p-5.5 shadow-[0_2px_10px_rgba(4,78,59,0.06)] sm:p-6">
+                <article className="rounded-[14px] border border-border-soft bg-white p-5.5 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(4,78,59,0.09)] sm:p-6">
                   <span className="mb-2 inline-block rounded-full bg-civic-red-50 px-3 py-0.5 font-num text-[13px] font-bold tabular-nums text-civic-red-600">
                     {item.year}
                   </span>
                   <h3 className="mb-1.5 text-[1.12rem] font-bold text-ink-900">{item.title}</h3>
                   <p className="text-[15px] text-ink-500">{item.desc}</p>
                 </article>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -353,41 +370,41 @@ export function EventsSection({ events, showHeader = true }) {
         )}
 
         <div className="mb-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {events.cards.map((ev) => (
-            <article
-              key={ev.title}
-              className="flex flex-col overflow-hidden rounded-[14px] border border-border-soft bg-white shadow-[0_2px_10px_rgba(4,78,59,0.06)]"
-            >
-              <div className="flex items-center justify-between border-b-[3px] border-civic-red-500 bg-gradient-to-r from-civic-green-900 to-civic-green-800 px-5 py-4 text-white">
-                <span className="text-sm font-bold">{ev.date}</span>
-                <span className="rounded-full bg-civic-red-500/90 px-2.5 py-0.5 text-xs font-bold">
-                  {ev.type}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col gap-2.5 p-5.5">
-                <h3 className="text-[1.08rem] font-bold text-ink-900">{ev.title}</h3>
-                <p className="text-[14.5px] text-ink-500">{ev.desc}</p>
-                <div className="mt-auto flex items-center gap-1.5 pt-2.5 text-[13.5px] font-semibold text-civic-green-800">
-                  <MapPinIcon size={16} />
-                  <span>{ev.location}</span>
+          {events.cards.map((ev, idx) => (
+            <Reveal key={ev.title} delay={idx * 90}>
+              <article className="flex h-full flex-col overflow-hidden rounded-[14px] border border-border-soft bg-white shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(4,78,59,0.1)]">
+                <div className="flex items-center justify-between border-b-[3px] border-civic-red-500 bg-gradient-to-r from-civic-green-900 to-civic-green-800 px-5 py-4 text-white">
+                  <span className="text-sm font-bold">{ev.date}</span>
+                  <span className="rounded-full bg-civic-red-500/90 px-2.5 py-0.5 text-xs font-bold">
+                    {ev.type}
+                  </span>
                 </div>
-              </div>
-            </article>
+                <div className="flex flex-1 flex-col gap-2.5 p-5.5">
+                  <h3 className="text-[1.08rem] font-bold text-ink-900">{ev.title}</h3>
+                  <p className="text-[14.5px] text-ink-500">{ev.desc}</p>
+                  <div className="mt-auto flex items-center gap-1.5 pt-2.5 text-[13.5px] font-semibold text-civic-green-800">
+                    <MapPinIcon size={16} />
+                    <span>{ev.location}</span>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {events.voices.map((voice, idx) => (
-            <article
-              key={voice.person}
-              className={`rounded-[14px] border border-border-soft border-l-4 bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] ${
-                idx % 2 === 1 ? 'border-l-civic-red-600' : 'border-l-civic-green-800'
-              }`}
-            >
-              <p className="mb-4 text-base text-ink-700 italic">{voice.quote}</p>
-              <div className="text-[15px] font-bold text-ink-900">{voice.person}</div>
-              <div className="text-[13px] text-ink-500">{voice.role}</div>
-            </article>
+            <Reveal key={voice.person} delay={idx * 100}>
+              <article
+                className={`h-full rounded-[14px] border border-border-soft border-l-4 bg-white p-6 shadow-[0_2px_10px_rgba(4,78,59,0.06)] transition duration-300 hover:-translate-y-0.5 ${
+                  idx % 2 === 1 ? 'border-l-civic-red-600' : 'border-l-civic-green-800'
+                }`}
+              >
+                <p className="mb-4 text-base text-ink-700 italic">{voice.quote}</p>
+                <div className="text-[15px] font-bold text-ink-900">{voice.person}</div>
+                <div className="text-[13px] text-ink-500">{voice.role}</div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -439,6 +456,7 @@ export function ContactSection({ contact, showHeader = true }) {
         )}
 
         <div className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal direction="left">
           <aside className="rounded-[22px] border-t-[5px] border-civic-red-500 bg-gradient-to-br from-civic-green-950 to-civic-green-900 p-7 text-white shadow-[0_20px_45px_rgba(2,44,34,0.18)] sm:p-8.5">
             <h3 className="mb-2.5 font-display text-2xl">{contact.panelTitle}</h3>
             <p className="mb-7 text-[15px] text-white/85">{contact.panelDesc}</p>
@@ -466,9 +484,12 @@ export function ContactSection({ contact, showHeader = true }) {
                   <div className="text-xs font-semibold text-[#a9e3cb]">
                     {contact.info.phoneLabel}
                   </div>
-                  <div className="text-[15px] font-semibold text-white">
+                  <a
+                    href={formatTelHref(contact.info.phoneVal)}
+                    className="inline-block text-[15px] font-semibold text-white underline-offset-4 transition hover:text-[#ff9aa4] hover:underline"
+                  >
                     {contact.info.phoneVal}
-                  </div>
+                  </a>
                 </div>
               </div>
 
@@ -480,9 +501,12 @@ export function ContactSection({ contact, showHeader = true }) {
                   <div className="text-xs font-semibold text-[#a9e3cb]">
                     {contact.info.emailLabel}
                   </div>
-                  <div className="text-[15px] font-semibold text-white">
+                  <a
+                    href={`mailto:${contact.info.emailVal}`}
+                    className="inline-block text-[15px] font-semibold text-white underline-offset-4 transition hover:text-[#ff9aa4] hover:underline"
+                  >
                     {contact.info.emailVal}
-                  </div>
+                  </a>
                 </div>
               </div>
 
@@ -515,7 +539,9 @@ export function ContactSection({ contact, showHeader = true }) {
               ))}
             </div>
           </aside>
+          </Reveal>
 
+          <Reveal direction="right" delay={100}>
           <form
             className="rounded-[22px] border border-border-soft bg-white p-7 shadow-[0_10px_30px_rgba(4,78,59,0.09)] sm:p-8.5"
             onSubmit={handleSubmit}
@@ -623,6 +649,7 @@ export function ContactSection({ contact, showHeader = true }) {
               </div>
             )}
           </form>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -633,30 +660,32 @@ export function HomeCtaBanner({ cta }) {
   return (
     <section className="py-16">
       <div className="mx-auto w-full max-w-[1180px] px-5">
-        <div
-          className="flex flex-col items-start justify-between gap-6 rounded-[22px] border-t-4 border-civic-red-500 p-8 text-white shadow-[0_20px_45px_rgba(2,44,34,0.16)] md:flex-row md:items-center sm:p-11"
-          style={{
-            background:
-              'radial-gradient(circle at 90% 25%, rgba(244, 42, 65, 0.25) 0%, rgba(244, 42, 65, 0) 45%), linear-gradient(135deg, #022c22 0%, #044e3b 60%, #006a4e 100%)',
-          }}
-        >
-          <div className="max-w-2xl">
-            <span className="mb-2.5 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#ffd6da] uppercase">
-              {cta.ctaEyebrow}
-            </span>
-            <h2 className="mb-2 font-display text-2xl font-bold sm:text-3xl">
-              {cta.ctaTitle}
-            </h2>
-            <p className="text-[15.5px] text-white/85">{cta.ctaSubtitle}</p>
-          </div>
-          <Link
-            to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-civic-red-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(218,41,56,0.3)] transition hover:-translate-y-0.5 hover:bg-civic-red-700"
+        <Reveal direction="scale">
+          <div
+            className="flex flex-col items-start justify-between gap-6 rounded-[22px] border-t-4 border-civic-red-500 p-8 text-white shadow-[0_20px_45px_rgba(2,44,34,0.16)] md:flex-row md:items-center sm:p-11"
+            style={{
+              background:
+                'radial-gradient(circle at 90% 25%, rgba(244, 42, 65, 0.25) 0%, rgba(244, 42, 65, 0) 45%), linear-gradient(135deg, #022c22 0%, #044e3b 60%, #006a4e 100%)',
+            }}
           >
-            <span>{cta.ctaButton}</span>
-            <ArrowRightIcon />
-          </Link>
-        </div>
+            <div className="max-w-2xl">
+              <span className="mb-2.5 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#ffd6da] uppercase">
+                {cta.ctaEyebrow}
+              </span>
+              <h2 className="mb-2 font-display text-2xl font-bold sm:text-3xl">
+                {cta.ctaTitle}
+              </h2>
+              <p className="text-[15.5px] text-white/85">{cta.ctaSubtitle}</p>
+            </div>
+            <Link
+              to="/contact"
+              className="btn-shimmer inline-flex shrink-0 items-center gap-2 rounded-lg bg-civic-red-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(218,41,56,0.3)] transition hover:-translate-y-0.5 hover:bg-civic-red-700"
+            >
+              <span>{cta.ctaButton}</span>
+              <ArrowRightIcon />
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -664,7 +693,7 @@ export function HomeCtaBanner({ cta }) {
 
 export function Footer({ content, lang, onToggleLang }) {
   return (
-    <footer className="border-t-4 border-civic-red-600 bg-civic-green-950 pt-13 pb-20 text-white/85 sm:pb-7">
+    <footer className="border-t-4 border-civic-red-600 bg-civic-green-950 pt-13 pb-28 text-white/85 md:pb-7">
       <div className="mx-auto w-full max-w-[1180px] px-5">
         <div className="grid grid-cols-1 gap-9 border-b border-white/15 pb-9 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr]">
           <div>
@@ -697,8 +726,22 @@ export function Footer({ content, lang, onToggleLang }) {
             </h4>
             <ul className="flex flex-col gap-2 text-sm">
               <li>{content.contact.info.officeVal}</li>
-              <li>{content.contact.info.phoneVal}</li>
-              <li>{content.contact.info.emailVal}</li>
+              <li>
+                <a
+                  href={formatTelHref(content.contact.info.phoneVal)}
+                  className="transition hover:text-[#ff8e99] hover:underline"
+                >
+                  {content.contact.info.phoneVal}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${content.contact.info.emailVal}`}
+                  className="transition hover:text-[#ff8e99] hover:underline"
+                >
+                  {content.contact.info.emailVal}
+                </a>
+              </li>
               <li className="pt-1.5">
                 <LanguageToggle lang={lang} onToggleLang={onToggleLang} />
               </li>

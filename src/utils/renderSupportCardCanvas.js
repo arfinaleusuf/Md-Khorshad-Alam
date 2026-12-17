@@ -332,12 +332,12 @@ export async function renderSupportCardToBlob({
     ctx.fillText(cardData.candidateRoleTag, 56, 200);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 72px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cardData.candidateFirstName, 56, 285);
+    ctx.font = '700 66px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cardData.candidateFirstName, 56, 282, 460);
 
     ctx.fillStyle = '#9ee8c8';
-    ctx.font = '700 72px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
-    ctx.fillText(cardData.candidateLastName, 56, 368);
+    ctx.font = '700 62px "Noto Sans Bengali", "Noto Serif Bengali", "Hind Siliguri", sans-serif';
+    ctx.fillText(cardData.candidateLastName, 56, 362, 460);
 
     // Red-green accent bar under candidate name
     drawRoundedRect(ctx, 56, 392, 160, 7, 3.5);
